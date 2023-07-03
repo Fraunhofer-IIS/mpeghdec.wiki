@@ -89,7 +89,7 @@ One of these implementation designs allows to implement the MPEG-H device connec
 
 Fig: implementing MPEG-H UI handling in a Set-Top-Box and MPEG-H decoding on a TV.
 
-NOTE: HDMI transmission of an MPEG-H audio stream between devices is defined in the [IEC61937-13 standard] (https://webstore.iec.ch/publication/29325)
+NOTE: HDMI transmission of an MPEG-H audio stream between devices is defined in the [IEC61937-13 standard](https://webstore.iec.ch/publication/29325)
 
 <!-- ![UI_manager_integrating_2.png](MPEG-H-UI-Manager/UI_manager_integrating_2.png) -->
 <img src="MPEG-H-UI-Manager/UI_manager_integrating_2.png" width="70%" />
