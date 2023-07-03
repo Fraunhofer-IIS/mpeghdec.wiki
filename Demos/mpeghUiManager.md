@@ -12,7 +12,7 @@ The example program:
 [optional] shows handling for the persistence cache (see _`persistFile`_ option)
 
 <!-- ![uim_example](uim_example.png) -->
-<img src="uim_example.png" width="70%" />
+<img src="Demos/uim_example.png" width="70%" />
 
 # How to build
 
