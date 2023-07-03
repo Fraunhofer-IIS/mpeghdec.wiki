@@ -8,7 +8,7 @@ The example program:
 - stores the decoded PCM data into a WAV file.
 
 <!-- ![mpeghDecoder](mpeghDecoder.png) -->
-<img src="mpeghDecoder.png" width="70%" />
+<img src="Demos/mpeghDecoder.png" width="70%" />
 
 # How to build
 
