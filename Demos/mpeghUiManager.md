@@ -93,7 +93,7 @@ Example to test MPEG-H UI manager handling for the file provided in [test conten
   ```
 Example above:
 - takes the TRI_Fileset_17_514H_D1_D2_D3_O1_24bit2160p50.audio.mp4 test item as input
-- takes the interactivity script from action_event_test_script.txt file [download the example script [here](action_event_test_script.txt)
+- takes the interactivity script from action_event_test_script.txt file [download the example script [here](Demos/action_event_test_script.txt)]
 - writes the processed MPEG-H Audio bitstream, now containing inserted MPEG-H UI packets, into out.mp4 file
 
 NOTE: use the MPEG-H decoder command-line example program **[mpeghDecoder](mpeghDecoder)** to decode input and output files to verify the applied MPEG-H interactivity
