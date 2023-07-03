@@ -1,2 +1,2 @@
 - [MPEG-H decoder](mpeghDecoder)
-- [MPEG-H UI manager](detachedUiManager)
+- [MPEG-H UI manager](mpeghUiManager)
