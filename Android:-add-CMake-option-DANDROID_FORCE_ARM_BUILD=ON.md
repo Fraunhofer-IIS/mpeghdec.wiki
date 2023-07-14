@@ -7,7 +7,7 @@ You need to have [CMake][] and the [Android NDK][NDK] installed.
    ```
 2. Configure the project using CMake.
    ```
-   $ cmake -S mpeghdec -B build_android -DCMAKE_TOOLCHAIN_FILE=<ndk_path>/build/cmake/android.toolchain.cmake -DCMAKE_BUILD_TYPE=Release
+   $ cmake -S mpeghdec -B build_android -DCMAKE_TOOLCHAIN_FILE=<ndk_path>/build/cmake/android.toolchain.cmake -DANDROID_FORCE_ARM_BUILD=ON -DCMAKE_BUILD_TYPE=Release
    ```
    Use a [toolchain file](#toolchain-files) and set the path to it correctly.
 3. Build the project.
