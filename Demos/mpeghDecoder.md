@@ -37,7 +37,7 @@ If build process is successfully finished, the MPEG-H decoder command-line tool 
 Options are:
 <dl>
   <dt><strong>-tl &lt;idx&gt;</strong></dt>
-  <dd>&lt;idx&gt; : CICP index of the desired [target layout](DecoderTargetLayouts#loudspeaker-cicp-index-table) (default: 6).</dd>
+  <dd>&lt;idx&gt; : CICP index of the desired <a href="https://github.com/Fraunhofer-IIS/mpeghdec/wiki/DecoderTargetLayouts#loudspeaker-cicp-index-table">target layout</a> (default: 6).</dd>
 
   <dt><strong>-rl &lt;level&gt;</strong></dt>
   <dd>&lt;level&gt; : DRC target loudness (reference level) in steps of -0.25 LU using values [40..127].</dd>
