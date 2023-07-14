@@ -12,7 +12,7 @@ The MPEG-H decoder module, exposed by the [include/mpeghdecoder.h](https://githu
 
 | IMPORTANT |
 |-----------|
-| Please make sure to adapt the default target loudness and DRC effect type parameters according to the [applicable device class](MPEG-H-decoder-parameters#recommendation-on-default-values-for-mpeg-h-decoder-parameters. |
+| Please make sure to adapt the default target loudness and DRC effect type parameters according to the [applicable device class](MPEG-H-decoder-parameters#recommendation-on-default-values-for-mpeg-h-decoder-parameters). |
 
 The MPEG-H UI manager module, exposed by the [include/detachedUIManager.h](https://github.com/Fraunhofer-IIS/mpeghdec/blob/main/include/detachedUIManager.h) API, is used to implement MPEG-H interactivity handling. To learn about MPEG-H interactivity, please visit the following resources:
 
