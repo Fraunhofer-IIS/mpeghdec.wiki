@@ -18,7 +18,7 @@ It can additionally contain album loudness values.
 
 To normalize the loudness across content items, the MPEG-H decoder applies a gain to the audio output such that the output loudness matches the target loudness. This gain is derived as the difference between the target loudness and the content loudness:
 
-> loudness normalization gain = (target loudness in LKFS[^1]) - (content loudness in LKFS)
+> loudness normalization gain = (target loudness in LKFS<sup id="a1">[1](#f1)</sup>) - (content loudness in LKFS)
 
 The target loudness is controlled by the parameter `MPEGH_DEC_PARAM_TARGET_REFERENCE_LEVEL` as described below.
 
@@ -30,7 +30,7 @@ The `uniDrcGain()` syntax element contains the dynamic DRC gain sequences, consi
 
 The `mpegh3daUniDrcConfig()` syntax element contains the static DRC configuration. It consists of so-called DRC sets, that define which DRC gain sequences are applied to the audio signal in which playback scenario. Moreover, DRC sets can define that only a scaled version of DRC gain sequences are applied to the signal.
 
-There are three types of DRC sets, which are simultaneously applied[^2]:
+There are three types of DRC sets, which are simultaneously applied<sup id="a2">[2](#f2)</sup>:
 
 * For DRC: These DRC sets usually reduce the dynamic range by attenuating loud signal segments, and amplifying soft signal segments. They are selected by the parameter `MPEGH_DEC_PARAM_EFFECT_TYPE`.
 * For ducking: These DRC sets adapt the audio signal to specific playback scenarios. For instance, they attenuate background sounds during voice activity for improved intelligibility. They can also include preset-dependent, time-variant loudness leveling gains. DRC sets for ducking are usually selected dependent on the selected group preset. They are independent of the requested DRC effect type.
@@ -140,6 +140,6 @@ According to the [ANSI/CTA-2075](https://shop.cta.tech/products/loudness-standar
 
 All MPEG-H decoder parameters related to Loudness and Dynamic Range Control can be also set via MHAS packets of type `PACTYP_LOUDNESS_DRC`. These MHAS packets can be inserted by the [separate UI Manager module](MPEG-H-UI-Manager). In this case, the parameter values set via MHAS packets take precedence over the values set via the <span dir="">`mpeghdecoder_setParam()`</span> API function.
 
-[^1]: Note that LKFS and LUFS are equivalent units for loudness measurement. LKFS is specified in [ITU-R BS.1770](https://www.itu.int/rec/R-REC-BS.1770). LUFS is specified in [EBU R 128](https://tech.ebu.ch/docs/r/r128.pdf). This document uses LKFS.
+<b id="f1">1</b>: Note that LKFS and LUFS are equivalent units for loudness measurement. LKFS is specified in [ITU-R BS.1770](https://www.itu.int/rec/R-REC-BS.1770). LUFS is specified in [EBU R 128](https://tech.ebu.ch/docs/r/r128.pdf). This document uses LKFS.[↩](#a1)
 
-[^2]: DRC sets for ducking and fading will be simultaneously applied to DRC sets for DRC. If both a DRC set for ducking and a DRC set for fading is selected, the DRC set for fading will be ignored.
+<b id="f2">2</b>: DRC sets either for ducking or for fading will be simultaneously applied to DRC sets for DRC. If both a DRC set for ducking and a DRC set for fading is selected, the DRC set for fading will be ignored.[↩](#a2)
