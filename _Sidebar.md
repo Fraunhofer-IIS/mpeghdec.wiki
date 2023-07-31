@@ -7,7 +7,6 @@
   - [Linux](https://github.com/Fraunhofer-IIS/mpeghdec/wiki/Linux)
   - [Android](https://github.com/Fraunhofer-IIS/mpeghdec/wiki/Android)
   - [iOS](https://github.com/Fraunhofer-IIS/mpeghdec/wiki/iOS)
-  - [WebAssembly](https://github.com/Fraunhofer-IIS/mpeghdec/wiki/WebAssembly)
   - [Toolchains](https://github.com/Fraunhofer-IIS/mpeghdec/wiki/Toolchains)
 - [Example programs](https://github.com/Fraunhofer-IIS/mpeghdec/wiki/Demos)
   - [MPEG-H decoder](https://github.com/Fraunhofer-IIS/mpeghdec/wiki/mpeghDecoder)
