@@ -166,7 +166,11 @@ The ActionEvent XML message has a simple structure:
 </tr>
 <tr>
 <td>@uuid</td>
-<td>unique identifier (see ["UUID / Content ID"](MPEG-H-UI-Manager-XML-format#uuid-content-id))</td>
+<td>
+
+unique identifier (see ["UUID / Content ID"](MPEG-H-UI-Manager-XML-format#uuid-content-id))
+
+</td>
 </tr>
 <tr>
 <td>@version</td>
@@ -227,7 +231,11 @@ Following table defines all allowed MPEG-H UI manager commands: 
 <td>IIS_UIM_CMD_RESET</td>
 <td>yes</td>
 <td>not required</td>
-<td>Request to reset the AudioScene XML configuration of the current bitstream to default state (see ["Reset"](MPEG-H-UI-Manager-XML-format#reset))</td>
+<td>
+
+Request to reset the AudioScene XML configuration of the current bitstream to default state (see ["Reset"](MPEG-H-UI-Manager-XML-format#reset))
+
+</td>
 </tr>
 
 <tr>
@@ -235,7 +243,11 @@ Following table defines all allowed MPEG-H UI manager commands: 
 <td>IIS_UIM_CMD_DRC_SELECTED</td>
 <td>yes</td>
 <td>paramInt</td>
-<td>Selection of DRC effect (see ["Selection of DRC effect"](MPEG-H-UI-Manager-XML-format#selection-of-drc-effect))</td>
+<td>
+
+Selection of DRC effect (see ["Selection of DRC effect"](MPEG-H-UI-Manager-XML-format#selection-of-drc-effect))
+
+</td>
 </tr>
 
 <tr>
@@ -243,7 +255,11 @@ Following table defines all allowed MPEG-H UI manager commands: 
 <td>IIS_UIM_CMD_DRC_BOOST</td>
 <td>yes</td>
 <td>paramFloat</td>
-<td>Scaling factor for amplifying DRC gains (see ["Scaling of DRC gains"](MPEG-H-UI-Manager-XML-format#scaling-of-drc-gains))</td>
+<td>
+
+Scaling factor for amplifying DRC gains (see ["Scaling of DRC gains"](MPEG-H-UI-Manager-XML-format#scaling-of-drc-gains))
+
+</td>
 </tr>
 
 <tr>
@@ -251,7 +267,11 @@ Following table defines all allowed MPEG-H UI manager commands: 
 <td>IIS_UIM_CMD_DRC_COMPRESS</td>
 <td>yes</td>
 <td>paramFloat</td>
-<td>Scaling factor for attenuating DRC gains (see ["Scaling of DRC gains"](MPEG-H-UI-Manager-XML-format#scaling-of-drc-gains))</td>
+<td>
+
+Scaling factor for attenuating DRC gains (see ["Scaling of DRC gains"](MPEG-H-UI-Manager-XML-format#scaling-of-drc-gains))
+
+</td>
 </tr>
 
 <tr>
@@ -259,7 +279,11 @@ Following table defines all allowed MPEG-H UI manager commands: 
 <td>IIS_UIM_CMD_TARGET_LOUDNESS</td>
 <td>yes</td>
 <td>paramFloat</td>
-<td>Desired target loudness (see ["Device category selection"](MPEG-H-UI-Manager-XML-format#device-category-selection))</td>
+<td>
+
+Desired target loudness (see ["Device category selection"](MPEG-H-UI-Manager-XML-format#device-category-selection))
+
+</td>
 </tr>
 
 <tr>
@@ -267,7 +291,11 @@ Following table defines all allowed MPEG-H UI manager commands: 
 <td>IIS_UIM_CMD_ALBUM_MODE</td>
 <td>yes</td>
 <td>paramBool</td>
-<td>Selection of Album mode (see ["Selection of Album Mode"](MPEG-H-UI-Manager-XML-format#selection-of-album-mode))</td>
+<td>
+
+Selection of Album mode (see ["Selection of Album Mode"](MPEG-H-UI-Manager-XML-format#selection-of-album-mode))
+
+</td>
 </tr>
 
 <tr>
@@ -275,7 +303,11 @@ Following table defines all allowed MPEG-H UI manager commands: 
 <td>IIS_UIM_CMD_PRESET_SELECTED</td>
 <td>yes</td>
 <td>paramInt</td>
-<td>Preset selection (see ["AudioSceneConfig::Preset"](MPEG-H-UI-Manager-XML-format#audiosceneconfigpreset))</td>
+<td>
+
+Preset selection (see ["AudioSceneConfig::Preset"](MPEG-H-UI-Manager-XML-format#audiosceneconfigpreset))
+
+</td>
 </tr>
 
 <tr>
@@ -283,7 +315,11 @@ Following table defines all allowed MPEG-H UI manager commands: 
 <td>IIS_UIM_CMD_ACCESSIBILITY_PREFERENCE</td>
 <td>yes</td>
 <td>paramInt</td>
-<td>Selection of accessibility mode (see ["Selection of accessibility mode"](MPEG-H-UI-Manager-XML-format#selection-of-accessibility-mode))</td>
+<td>
+
+Selection of accessibility mode (see ["Selection of accessibility mode"](MPEG-H-UI-Manager-XML-format#selection-of-accessibility-mode))
+
+</td>
 </tr>
 
 <tr>
@@ -459,8 +495,10 @@ The AudioSceneConfig XML message structure of the first layer is defined as foll
 <tr>
 <td>@uuid</td>
 <td>
+
 unique ID (see ["UUID / Content ID"](MPEG-H-UI-Manager-XML-format#uuid-content-id))
 shall be used in associated ActionEvent messages
+
 </td>
 </tr>
 
@@ -476,12 +514,20 @@ shall be used in associated ActionEvent messages
 
 <tr>
 <td>DRCInfo</td>
-<td>List of available DRC effects (see ["Selection of DRC effect"](MPEG-H-UI-Manager-XML-format#selection-of-drc-effect))</td>
+<td>
+
+List of available DRC effects (see ["Selection of DRC effect"](MPEG-H-UI-Manager-XML-format#selection-of-drc-effect))
+
+</td>
 </tr>
 
 <tr>
 <td>presets</td>
-<td>List of presets (see ["AudioSceneConfig::Preset"](MPEG-H-UI-Manager-XML-format#audiosceneconfigpreset))</td>
+<td>
+
+List of presets (see ["AudioSceneConfig::Preset"](MPEG-H-UI-Manager-XML-format#audiosceneconfigpreset))
+
+</td>
 </tr>
 
 <tr>
@@ -911,7 +957,7 @@ Each preset contains following information:
 
 <tr>
 <td>id</td>
-<td>Preset ID \[shall be used in the associated UI event\]</td>
+<td>Preset ID [shall be used in the associated UI event]</td>
 </tr>
 
 <tr>
@@ -1017,7 +1063,7 @@ The associated ActionEvent XML message parameter: 
 
 <tr>
 <td>actionType</td>
-<td>= 30 \[IIS_UIM_CMD_PRESET_SELECTED\]</td>
+<td>= 30 [IIS_UIM_CMD_PRESET_SELECTED]</td>
 </tr>
 
 <tr>
@@ -1203,11 +1249,11 @@ The associated ActionEvent XML message parameter: 
 <td>actionType</td>
 <td>
 
-= 41 \[IIS_UIM_CMD_AUDIO_ELEMENT_PROMINENCE_LEVEL_CHANGED\]
+= 41 [IIS_UIM_CMD_AUDIO_ELEMENT_PROMINENCE_LEVEL_CHANGED]
 
 or
 
-= 62 \[IIS_UIM_CMD_AUDIO_ELEMENT_SWITCH_PROMINENCE_LEVEL_CHANGED\]
+= 62 [IIS_UIM_CMD_AUDIO_ELEMENT_SWITCH_PROMINENCE_LEVEL_CHANGED]
 </td>
 </tr>
 
@@ -1338,11 +1384,11 @@ The associated ActionEvent XML message parameter: 
 <td>actionType</td>
 <td>
 
-= 40 \[IIS_UIM_CMD _AUDIO_ELEMENT_MUTING_CHANGED\]
+= 40 [IIS_UIM_CMD _AUDIO_ELEMENT_MUTING_CHANGED]
 
 or
 
-= 61 \[IIS_UIM_CMD_AUDIO_ELEMENT_SWITCH_MUTING_CHANGED\]
+= 61 [IIS_UIM_CMD_AUDIO_ELEMENT_SWITCH_MUTING_CHANGED]
 </td>
 </tr>
 
@@ -1491,11 +1537,11 @@ MPEG-H UI renderer example:
 </td>
 <td>
 
-= 42 \[IIS_UIM_CMD_AUDIO_ELEMENT_AZIMUTH_CHANGED\]
+= 42 [IIS_UIM_CMD_AUDIO_ELEMENT_AZIMUTH_CHANGED]
 
 or
 
-= 63 \[IIS_UIM_CMD_AUDIO_ELEMENT_SWITCH_AZIMUTH \_CHANGED\]
+= 63 [IIS_UIM_CMD_AUDIO_ELEMENT_SWITCH_AZIMUTH \_CHANGED]
 </td>
 </tr>
 
@@ -1638,11 +1684,11 @@ MPEG-H UI renderer example:
 <td>actionType</td>
 <td>
 
-= 43 \[IIS_UIM_CMD_AUDIO_ELEMENT_ELEVATION_CHANGED\]
+= 43 [IIS_UIM_CMD_AUDIO_ELEMENT_ELEVATION_CHANGED]
 
 or
 
-= 64 \[IIS_UIM_CMD_AUDIO_ELEMENT_SWITCH_ELEVATION \_CHANGED\]
+= 64 [IIS_UIM_CMD_AUDIO_ELEMENT_SWITCH_ELEVATION_CHANGED]
 </td>
 </tr>
 
@@ -1730,22 +1776,38 @@ NOTE: If an audio element is not available the MPEG-H UI renderer shall not disp
 
 <tr>
 <td>prominenceLevelProp</td>
-<td>Prominence level property (see ["AudioSceneConfig::ProminenceLevelProperty"](MPEG-H-UI-Manager-XML-format#audiosceneconfigprominencelevelproperty))</td>
+<td>
+
+Prominence level property (see ["AudioSceneConfig::ProminenceLevelProperty"](MPEG-H-UI-Manager-XML-format#audiosceneconfigprominencelevelproperty))
+
+</td>
 </tr>
 
 <tr>
 <td>mutingProp</td>
-<td>Muting property (see ["AudioSceneConfig::MutingProperty"](MPEG-H-UI-Manager-XML-format#audiosceneconfigmutingproperty))</td>
+<td>
+
+Muting property (see ["AudioSceneConfig::MutingProperty"](MPEG-H-UI-Manager-XML-format#audiosceneconfigmutingproperty))
+
+</td>
 </tr>
 
 <tr>
 <td>azimuthProp</td>
-<td>Azimuth property (see ["AudioSceneConfig::AzimuthProperty"](MPEG-H-UI-Manager-XML-format#audiosceneconfigazimuthproperty))</td>
+<td>
+
+Azimuth property (see ["AudioSceneConfig::AzimuthProperty"](MPEG-H-UI-Manager-XML-format#audiosceneconfigazimuthproperty))
+
+</td>
 </tr>
 
 <tr>
 <td>elevationProp</td>
-<td>Elevation property (see ["AudioSceneConfig::ElevationProperty"](MPEG-H-UI-Manager-XML-format#audiosceneconfigelevationproperty))</td>
+<td>
+
+Elevation property (see ["AudioSceneConfig::ElevationProperty"](MPEG-H-UI-Manager-XML-format#audiosceneconfigelevationproperty))
+
+</td>
 </tr>
 
 <tr>
@@ -1893,22 +1955,38 @@ NOTE: If an audio element switch group is not available the MPEG-H UI renderer *
 
 <tr>
 <td>prominenceLevelProp</td>
-<td>Prominence level property (see ["AudioSceneConfig::ProminenceLevelProperty"](MPEG-H-UI-Manager-XML-format#audiosceneconfigprominencelevelproperty))</td>
+<td>
+
+Prominence level property (see ["AudioSceneConfig::ProminenceLevelProperty"](MPEG-H-UI-Manager-XML-format#audiosceneconfigprominencelevelproperty))
+
+</td>
 </tr>
 
 <tr>
 <td>mutingProp</td>
-<td>Muting property (see ["AudioSceneConfig::MutingProperty"](MPEG-H-UI-Manager-XML-format#audiosceneconfigmutingproperty))</td>
+<td>
+
+Muting property (see ["AudioSceneConfig::MutingProperty"](MPEG-H-UI-Manager-XML-format#audiosceneconfigmutingproperty))
+
+</td>
 </tr>
 
 <tr>
 <td>azimuthProp</td>
-<td>Azimuth property (see ["AudioSceneConfig::AzimuthProperty"](MPEG-H-UI-Manager-XML-format#audiosceneconfigazimuthproperty))</td>
+<td>
+
+Azimuth property (see ["AudioSceneConfig::AzimuthProperty"](MPEG-H-UI-Manager-XML-format#audiosceneconfigazimuthproperty))
+
+</td>
 </tr>
 
 <tr>
 <td>elevationProp</td>
-<td>Elevation property (see ["AudioSceneConfig::ElevationProperty"](MPEG-H-UI-Manager-XML-format#audiosceneconfigelevationproperty))</td>
+<td>
+
+Elevation property (see ["AudioSceneConfig::ElevationProperty"](MPEG-H-UI-Manager-XML-format#audiosceneconfigelevationproperty))
+
+</td>
 </tr>
 
 <tr>
@@ -2116,7 +2194,7 @@ The ActionEvent XML message for the audio element option selection contains:
 
 <tr>
 <td>actionType</td>
-<td>= 60 \[IIS_UIM_CMD_AUDIO_ELEMENT_SWITCH_SELECTED\]</td>
+<td>= 60 [IIS_UIM_CMD_AUDIO_ELEMENT_SWITCH_SELECTED]</td>
 </tr>
 
 <tr>
@@ -2170,7 +2248,7 @@ The ActionEvent XML message for reset command contains:
 
 <tr>
 <td>actionType</td>
-<td>= 0 \[IIS_UIM_CMD_RESET\]</td>
+<td>= 0 [IIS_UIM_CMD_RESET]</td>
 </tr>
 
 </table>
@@ -2208,7 +2286,7 @@ The ActionEvent XML message for the preferred audio language selection contains:
 
 <tr>
 <td>actionType</td>
-<td>= 70 \[IIS_UIM_CMD_AUDIO_LANGUAGE_SELECTED\]</td>
+<td>= 70 [IIS_UIM_CMD_AUDIO_LANGUAGE_SELECTED]</td>
 </tr>
 
 <tr>
@@ -2281,7 +2359,7 @@ The ActionEvent content:
 
 <tr>
 <td>actionType</td>
-<td>= 71 \[IIS_UIM_CMD_INTERFACE_LANGUAGE_SELECTED\]</td>
+<td>= 71 [IIS_UIM_CMD_INTERFACE_LANGUAGE_SELECTED]</td>
 </tr>
 
 <tr>
@@ -2392,7 +2470,7 @@ To set the desired target loudness the ActionEvent XML message shall contain fol
 
 <tr>
 <td>actionType</td>
-<td>= 20 \[IIS_UIM_CMD_TARGET_LOUDNESS\]</td>
+<td>= 20 [IIS_UIM_CMD_TARGET_LOUDNESS]</td>
 </tr>
 <tr>
 <td>paramFloat</td>
@@ -2509,7 +2587,7 @@ The ActionEvent XML message contains:
 
 <tr>
 <td>actionType</td>
-<td>= 31 \[IIS_UIM_CMD_ACCESSIBILITY_PREFERENCE\]</td>
+<td>= 31 [IIS_UIM_CMD_ACCESSIBILITY_PREFERENCE]</td>
 </tr>
 
 <tr>
@@ -2635,7 +2713,7 @@ To set the DRC effect the ActionEvent shall contain following information:
 
 <tr>
 <td>actionType</td>
-<td>= 10 \[IIS_UIM_CMD_DRC_SELECTED\]</td>
+<td>= 10 [IIS_UIM_CMD_DRC_SELECTED]</td>
 </tr>
 
 <tr>
@@ -2719,11 +2797,11 @@ To set the DRC boost and compress scaling factors, the ActionEvent shall contain
 <td>actionType</td>
 <td>
 
-= 11 \[IIS_UIM_CMD_DRC_BOOST\]
+= 11 [IIS_UIM_CMD_DRC_BOOST\]
 
 or
 
-= 12 \[IIS_UIM_CMD_DRC_COMPRESS\]
+= 12 [IIS_UIM_CMD_DRC_COMPRESS]
 </td>
 </tr>
 
@@ -2784,7 +2862,7 @@ To toggle the Album Mode, the ActionEvent shall contain following information:
 
 <tr>
 <td>actionType</td>
-<td>= 21 \[IIS_UIM_CMD_ALBUM_MODE\]</td>
+<td>= 21 [IIS_UIM_CMD_ALBUM_MODE]</td>
 </tr>
 
 <tr>
