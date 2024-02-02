@@ -57,16 +57,16 @@ Options are:
 The interactivity script will be used by the **mpeghUiManager** example program to simulate the User interactions. 
 
 Each line of the interactivity script contain:
-- either <mark>_&lt;Sleep Frame=X&gt;_</mark>
+- either <mark>_&lt;Sleep Frame="X"&gt;_</mark>
   - defining at which MPEG-H Audio frame number X the **mpeghUiManager** will apply the following ActionEvent XML message(s)
 - or predefined ActionEvent XML message as defined in [MPEG-H UI manager XML format](MPEG-H-UI-Manager-XML-format)
 
 ## Example
   ````
   <ActionEvent uuid="00000000-0000-0000-0000-000000000000" version="9.0" actionType="70" paramText="ger" paramInt="0" />
-  <Sleep Frame=100>
+  <Sleep Frame="100">
   <ActionEvent uuid="12345678-1234-1234-1234-123456789012" version="9.0" actionType="30" paramInt="3" />
-  <Sleep Frame=130>
+  <Sleep Frame="130">
   <ActionEvent uuid="12345678-1234-1234-1234-123456789012" version="9.0" actionType="41" paramInt="1" paramFloat="-6.0" />
   <ActionEvent uuid="12345678-1234-1234-1234-123456789012" version="9.0" actionType="42" paramInt="2" paramFloat="160.0" />
   ````
