@@ -16,9 +16,10 @@ Since this is possibly highly dependent on your local setup, we encourage you to
 - [ubuntu_clang_x86_64.cmake](Toolchains/ubuntu_clang_x86_64.cmake)
 - [ubuntu_clang_x86.cmake](Toolchains/ubuntu_clang_x86.cmake)
 
-For Android builds using the [Android NDK][NDK], we use the toolchain files provided by the toolchain vendors and recommend you do the same. In the Android NDK, the toolchain file is located in _&lt;ndk_path&gt;/build/cmake/android.toolchain.cmake_, where _&lt;ndk_path&gt;_ is the install location of the Android NDK.
+For Android builds using the [Android NDK][NDK] and WebAssembly builds using [Emscripten][], we use the toolchain files provided by the toolchain vendors and recommend you do the same. In the Android NDK, the toolchain file is located in _&lt;ndk_path&gt;/build/cmake/android.toolchain.cmake_, where _&lt;ndk_path&gt;_ is the install location of the Android NDK. Furthermore, using Emscripten's `emcmake` tool will set up the toolchain automatically.
 
 [CMake]: https://cmake.org/
 [toolchain files]: https://cmake.org/cmake/help/book/mastering-cmake/chapter/Cross%20Compiling%20With%20CMake.html
 [CMAKE_TOOLCHAIN_FILE]: https://cmake.org/cmake/help/latest/variable/CMAKE_TOOLCHAIN_FILE.html
 [NDK]: https://developer.android.com/ndk
+[Emscripten]: https://emscripten.org/docs/getting_started/downloads.html

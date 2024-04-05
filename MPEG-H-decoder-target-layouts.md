@@ -2,7 +2,7 @@
 
 The following two tables define the target layouts supported by the mpeghdec library.
 The tables are extended versions of "Table 183 - Channels definitions: Channel labels, corresponding azimuth and elevation angles, and associated sectors"
-and "Table 184 - Formats with corresponding number of channels and channel ordering" from ISO/IEC 23008-3:2022.
+and "Table 184 - Formats with corresponding number of channels and channel ordering" from [ISO/IEC 23008-3:2022][isoiec23008-3].
 
 ## Loudspeaker CICP index table
 
@@ -364,3 +364,5 @@ and "Table 184 - Formats with corresponding number of channels and channel order
 |                  140 | B_L110  |           110 |             -20 |
 |                  141 | B_R110  |          -110 |             -20 |
 <!-- prettier-ignore-end -->
+
+[isoiec23008-3]: https://www.iso.org/standard/83525.html

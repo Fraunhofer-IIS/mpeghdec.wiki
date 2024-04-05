@@ -1,18 +1,33 @@
-## mpeghdec
+- [Home][]
+- [Build instructions][]
+  - [Windows][]
+  - [MacOS][]
+  - [Linux][]
+  - [Android][]
+  - [iOS][]
+  - [Toolchains][]
+- [Example programs][]
+  - [MPEG-H decoder][]
+  - [MPEG-H UI manager][MPEG-H UI manager example]
+- [Supported MPEG-H Decoder Target Layouts][]
+- [MPEG-H decoder parameters][]
+- [MPEG-H transport formats][]
+- [MPEG-H UI manager][MPEG-H UI manager]
+- [MPEG-H UI manager XML format][]
 
-- [Home](https://github.com/Fraunhofer-IIS/mpeghdec/wiki/home)
-- [Build instructions](https://github.com/Fraunhofer-IIS/mpeghdec/wiki/Build)
-  - [Windows](https://github.com/Fraunhofer-IIS/mpeghdec/wiki/Windows)
-  - [MacOS](https://github.com/Fraunhofer-IIS/mpeghdec/wiki/MacOS)
-  - [Linux](https://github.com/Fraunhofer-IIS/mpeghdec/wiki/Linux)
-  - [Android](https://github.com/Fraunhofer-IIS/mpeghdec/wiki/Android)
-  - [iOS](https://github.com/Fraunhofer-IIS/mpeghdec/wiki/iOS)
-  - [Toolchains](https://github.com/Fraunhofer-IIS/mpeghdec/wiki/Toolchains)
-- [Example programs](https://github.com/Fraunhofer-IIS/mpeghdec/wiki/Demos)
-  - [MPEG-H decoder](https://github.com/Fraunhofer-IIS/mpeghdec/wiki/mpeghDecoder)
-  - [MPEG-H UI manager](https://github.com/Fraunhofer-IIS/mpeghdec/wiki/mpeghUiManager)
-- [Supported MPEG-H Decoder Target Layouts](https://github.com/Fraunhofer-IIS/mpeghdec/wiki/DecoderTargetLayouts)
-- [MPEG-H decoder parameters](https://github.com/Fraunhofer-IIS/mpeghdec/wiki/MPEG-H-decoder-parameters)
-- [MPEG-H transport formats](https://github.com/Fraunhofer-IIS/mpeghdec/wiki/MPEG-H-transport-formats)
-- [MPEG-H UI manager](https://github.com/Fraunhofer-IIS/mpeghdec/wiki/MPEG-H-UI-Manager)
-- [MPEG-H UI manager XML format](https://github.com/Fraunhofer-IIS/mpeghdec/wiki/MPEG-H-UI-Manager-XML-format)
+[Home]: Home
+[Build instructions]: Build-instructions
+[Windows]: Build-instructions-for-Windows
+[MacOS]: Build-instructions-for-MacOS
+[Linux]: Build-instructions-for-Linux
+[Android]: Build-instructions-for-Android
+[iOS]: Build-instructions-for-iOS
+[Toolchains]: Toolchains
+[Example programs]: Example-programs
+[MPEG-H decoder]: MPEG-H-decoder-example
+[MPEG-H UI manager example]: MPEG-H-UI-manager-example
+[Supported MPEG-H Decoder Target Layouts]: MPEG-H-decoder-target-layouts
+[MPEG-H decoder parameters]: MPEG-H-decoder-parameters
+[MPEG-H transport formats]: MPEG-H-transport-formats
+[MPEG-H UI manager]: MPEG-H-UI-manager
+[MPEG-H UI manager XML format]: MPEG-H-UI-manager-XML-format

@@ -1,5 +1,4 @@
 
-
 # Glossary
 <table>
   <tr>
@@ -10,7 +9,7 @@
     <td>MAE</td>
     <td>Metadata Audio Elements; an MPEG-H term in the context of audio objects. The set of metadata (for audio elements) consists of:
 
-1. Descriptive metadata: Information about the existence of object inside the bitstream and high-level properties of objects
+1. Descriptive metadata: Information about the existence of objects inside the bitstream and high-level properties of objects
 2. Restrictive metadata: Information conveys the limits of the interaction set by the content creator
 3. Structural metadata: Grouping and combination of objects
 
@@ -53,8 +52,7 @@ As explained in the "MPEG-H interactivity background" document, the MPEG-H recei
 - insert the user settings into the bitstream
 - perform persistency handling
 
-<!-- ![UI_manager_overview.png](MPEG-H-UI-Manager/UI_manager_overview.png) -->
-<img src="MPEG-H-UI-Manager/UI_manager_overview.png" width="70%" />
+![img_UI_manager_overview.png](img_UI_manager_overview.png){width="70%"}
 
 Fig.: MPEG-H manager overview.
 
@@ -71,9 +69,9 @@ If the metadata in an MPEG-H Audio bitstream enables user interactivity, the use
 
 The ASI also may contain textual labels with descriptions of audio elements or presets that can be presented to the consumer.
 
-The performed user changes will be inserted as MPEG-H User Interactivity packets, MPEG-H packets with MHASPacketType PACTYP_USERINTERACTION and PACTYP_LOUDNESS_DRC as defined in "ISO/IEC 23008-3:2012, Clause 15" and "ISO/IEC 23008-3:2012/Amendment 3", into the processed MPEG-H Audio bitstream. The subsequent MPEG-H Audio decoder applies the inserted MPEG-H UI packets to render the audio scene according to the user selected preferences.
+The performed user changes will be inserted as MPEG-H User Interactivity packets, MPEG-H packets with MHASPacketType PACTYP_USERINTERACTION and PACTYP_LOUDNESS_DRC as defined in "ISO/IEC 23008-3:2022, Chapter 14.4.9" and "ISO/IEC 23008-3:2022, Chapter 14.4.10", into the processed MPEG-H Audio bitstream. The subsequent MPEG-H Audio decoder applies the inserted MPEG-H UI packets to render the audio scene according to the user selected preferences.
 
-![UI_manager_packet_inserter.png](MPEG-H-UI-Manager/UI_manager_packet_inserter.png)
+![UI_manager_packet_inserter.png](img_UI_manager_packet_inserter.png)
 Fig.: Audio scene extraction and UI packet insertion in MPEG-H UI manager.
 
 
@@ -84,42 +82,36 @@ One of these implementation designs allows to implement the MPEG-H device connec
 - one device (e.g. Set-Top-Box or TV) receives the MPEG-H bitstream from the internet or from a broadcast channel and provides the MPEG-H User Interface handling
 - and a second device (e.g. soundbar or AVR), connected via HDMI or SPDIF, finally decodes the MPEG-H bitstream
 
-<!-- ![UI_manager_integrating_1.png](MPEG-H-UI-Manager/UI_manager_integrating_1.png) -->
-<img src="MPEG-H-UI-Manager/UI_manager_integrating_1.png" width="70%" />
+![img_UI_manager_integrating_1.png](img_UI_manager_integrating_1.png){width="70%"}
 
 Fig: implementing MPEG-H UI handling in a Set-Top-Box and MPEG-H decoding on a TV.
 
-NOTE: HDMI transmission of an MPEG-H audio stream between devices is defined in the [IEC61937-13 standard](https://webstore.iec.ch/publication/29325)
+NOTE: HDMI transmission of an MPEG-H audio stream between devices is defined in the [IEC61937-13 standard][iec61937-13]
 
-<!-- ![UI_manager_integrating_2.png](MPEG-H-UI-Manager/UI_manager_integrating_2.png) -->
-<img src="MPEG-H-UI-Manager/UI_manager_integrating_2.png" width="70%" />
+![img_UI_manager_integrating_2.png](img_UI_manager_integrating_2.png){width="70%"}
 
 Fig.: implementing MPEG-H UI handling in a TV and MPEG-H decoding on a connected soundbar.
 
 For devices implementing the complete MPEG-H integration (MPEG-H UI handling and MPEG-H decoding on the same device), the MPEG-H UI manager also allows for flexible integration based on the used system architecture requirements. Considering a device with integrated support for compressed audio decoding & playback on operating system layer (e.g. Android OS) and media transport handling on the application layer (e.g. ExoPlayer framework), the MPEG-H UI manager concept facilitates the integration effort. In this case the MPEG-H decoder will be integrated on the operating system layer together with other media codecs, and the MPEG-H UI manager on the app layer will handle media content transport and the user interface.
 
-<!-- ![UI_manager_integrating_3.png](MPEG-H-UI-Manager/UI_manager_integrating_3.png) -->
-<img src="MPEG-H-UI-Manager/UI_manager_integrating_3.png" width="50%" />
+![img_UI_manager_integrating_3.png](img_UI_manager_integrating_3.png){width="50%"}
 
 Fig.: implementing MPEG-H UI handling on the application layer.
 
 In case a CE device platform features a dedicated processor for signal processing tasks (DSP), the MPEG-H UI manager component can be integrated, depending on the system requirements, either on the main CPU core, handling the operating system, or on a DSP core, handling the media codecs.
 
-<!-- ![UI_manager_integrating_4.png](MPEG-H-UI-Manager/UI_manager_integrating_4.png) -->
-<img src="MPEG-H-UI-Manager/UI_manager_integrating_4.png" width="50%" />
+![img_UI_manager_integrating_4.png](img_UI_manager_integrating_4.png){width="50%"}
 
 Fig.: implementing MPEG-H UI handling on the CPU core and MPEG-H decoding on the DSP core.
 
-<!-- ![UI_manager_integrating_5.png](MPEG-H-UI-Manager/UI_manager_integrating_5.png) -->
-<img src="MPEG-H-UI-Manager/UI_manager_integrating_5.png" width="50%" />
+![img_UI_manager_integrating_5.png](img_UI_manager_integrating_5.png){width="50%"}
 
 Fig.: implementing MPEG-H UI handling and MPEG-H decoding on the DSP core.
 
 
-The MPEG-H UI manger concept also provides an easier integration in a multicore environment, where one core is responsible for the UI handling and other core(s) for MPEG-H decoding and post-processing
+The MPEG-H UI manager concept also provides an easier integration in a multicore environment, where one core is responsible for the UI handling and other core(s) for MPEG-H decoding and post-processing.
 
-<!-- ![UI_manager_integrating_6.png](MPEG-H-UI-Manager/UI_manager_integrating_6.png) -->
-<img src="MPEG-H-UI-Manager/UI_manager_integrating_6.png" width="100%" />
+![img_UI_manager_integrating_6.png](img_UI_manager_integrating_6.png)
 
 Fig. implementing MPEG-H UI handling in multicore environment.
 
@@ -135,8 +127,7 @@ The MPEG-H UI manager has the following interfaces:
 
 For easy interfacing between the MPEG-H UI manager and the MPEG-H UI a 2-way MPEG-H UI XML protocol is defined.
 
-<!-- ![UI_manager_xml_interface.png](MPEG-H-UI-Manager/UI_manager_xml_interface.png) -->
-<img src="MPEG-H-UI-Manager/UI_manager_xml_interface.png" width="30%" />
+![img_UI_manager_xml_interface.png](img_UI_manager_xml_interface.png){width="30%"}
 
 Fig.: MPEG-H UI manager XML interface.
 
@@ -156,5 +147,7 @@ The "user setting" XML format is also used to set the system settings, like:
 - Selection of DRC effect/gains
 - Selection of Album mode
 
-The XML format is described in ["MPEG-H UI manager XML format"](MPEG-H-UI-Manager-XML-format) document.
+The XML format is described in ["MPEG-H UI manager XML format"](MPEG-H-UI-manager-XML-format) document.
 
+
+[iec61937-13]: https://webstore.iec.ch/publication/29325

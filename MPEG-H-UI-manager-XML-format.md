@@ -1,5 +1,4 @@
 
-
 # Glossary
 
 <div>
@@ -29,7 +28,9 @@ ISO/IEC 23008 - High Efficiency Coding and Media Delivery in Heterogeneous Envir
 
 * MPEG media transport
 * High Efficiency Video Coding
-* 3D Audio This document refers to MPEG-H Part 3 whenever the "MPEG-H" word is used in this document
+* 3D Audio
+
+This document refers to MPEG-H Part 3 whenever the "MPEG-H" word is used in this document.
 </td>
 </tr>
 
@@ -76,10 +77,10 @@ The MPEG-H audio standard provides a user side control of the decoded audio scen
 * Selection of DRC effect/gains
 * Selection of Album mode
 
-To learn about the MPEG-H interactivity feature and MPEG-H UI manager component please read following documentation:
+To learn about the MPEG-H interactivity feature and MPEG-H UI manager component, please read the following documentations:
 
-* MPEG-H interactivity background -> MPEG-H interactivity background (TODO)
-* MPEG-H UI manager -> MPEG-H UI manager (TODO)
+* MPEG-H interactivity background
+* [MPEG-H UI manager][]
 
 This document describes the XML based interface of the MPEG-H UI manager component.
 
@@ -92,20 +93,19 @@ The UI manager provides a simple two-way XML https://www.w3.org/XML/ interface:�
 * to describe the format of the system settings
   * please note that the system settings and user settings share the same XML message format.
 
-<!-- ![](MPEG-H-UI-Manager-XML-format/ui_xml_interface_overview.png) -->
-<img src="MPEG-H-UI-Manager-XML-format/ui_xml_interface_overview.png" width="70%" />
+![img_ui_xml_interface_overview.png](img_ui_xml_interface_overview.png){width="70%"}
 
 > NOTE: XML output message from MPEG-H UI manager called "AudioSceneConfig"
 
 > NOTE: XML input message to MPEG-H UI manager called "ActionEvent"
 
-# UUID / Content ID
+# UUID (Content ID)
 
 Both, AudioSceneConfig XML and ActionEvent XML messages, contain a mandatory @uuid attribute, describing the relation of the XML messages to an associated bitstream content (content ID).
 
 All generated AudioSceneConfig XML messages will contain this attribute to allow the MPEG-H UI renderer implementation to uniquely address the corresponding ActionEvent messages. 
 
-The format of the @uuid attribute is based on [GUID](https://en.wikipedia.org/wiki/Globally_unique_identifier) type:
+The format of the @uuid attribute is based on [GUID][] type:
 
 ```xml
 <xs:simpleType name="guid">
@@ -168,7 +168,7 @@ The ActionEvent XML message has a simple structure:
 <td>@uuid</td>
 <td>
 
-unique identifier (see ["UUID / Content ID"](MPEG-H-UI-Manager-XML-format#uuid-content-id))
+unique identifier (see ["UUID / Content ID"](#uuid-content-id))
 
 </td>
 </tr>
@@ -233,7 +233,7 @@ Following table defines all allowed MPEG-H UI manager commands: 
 <td>not required</td>
 <td>
 
-Request to reset the AudioScene XML configuration of the current bitstream to default state (see ["Reset"](MPEG-H-UI-Manager-XML-format#reset))
+Request to reset the AudioScene XML configuration of the current bitstream to default state (see ["Reset"](#reset))
 
 </td>
 </tr>
@@ -245,7 +245,7 @@ Request to reset the AudioScene XML configuration of the current bitstream to de
 <td>paramInt</td>
 <td>
 
-Selection of DRC effect (see ["Selection of DRC effect"](MPEG-H-UI-Manager-XML-format#selection-of-drc-effect))
+Selection of DRC effect (see ["Selection of DRC effect"](#selection-of-drc-effect))
 
 </td>
 </tr>
@@ -257,7 +257,7 @@ Selection of DRC effect (see ["Selection of DRC effect"](MPEG-H-UI-Manager-XML-f
 <td>paramFloat</td>
 <td>
 
-Scaling factor for amplifying DRC gains (see ["Scaling of DRC gains"](MPEG-H-UI-Manager-XML-format#scaling-of-drc-gains))
+Scaling factor for amplifying DRC gains (see ["Scaling of DRC gains"](#scaling-of-drc-gains))
 
 </td>
 </tr>
@@ -269,7 +269,7 @@ Scaling factor for amplifying DRC gains (see ["Scaling of DRC gains"](MPEG-H-UI-
 <td>paramFloat</td>
 <td>
 
-Scaling factor for attenuating DRC gains (see ["Scaling of DRC gains"](MPEG-H-UI-Manager-XML-format#scaling-of-drc-gains))
+Scaling factor for attenuating DRC gains (see ["Scaling of DRC gains"](#scaling-of-drc-gains))
 
 </td>
 </tr>
@@ -281,7 +281,7 @@ Scaling factor for attenuating DRC gains (see ["Scaling of DRC gains"](MPEG-H-UI
 <td>paramFloat</td>
 <td>
 
-Desired target loudness (see ["Device category selection"](MPEG-H-UI-Manager-XML-format#device-category-selection))
+Desired target loudness (see ["Device category selection"](#device-category-selection))
 
 </td>
 </tr>
@@ -293,7 +293,7 @@ Desired target loudness (see ["Device category selection"](MPEG-H-UI-Manager-XML
 <td>paramBool</td>
 <td>
 
-Selection of Album mode (see ["Selection of Album Mode"](MPEG-H-UI-Manager-XML-format#selection-of-album-mode))
+Selection of Album mode (see ["Selection of Album Mode"](#selection-of-album-mode))
 
 </td>
 </tr>
@@ -305,7 +305,7 @@ Selection of Album mode (see ["Selection of Album Mode"](MPEG-H-UI-Manager-XML-f
 <td>paramInt</td>
 <td>
 
-Preset selection (see ["AudioSceneConfig::Preset"](MPEG-H-UI-Manager-XML-format#audiosceneconfigpreset))
+Preset selection (see ["AudioSceneConfig::Preset"](#audiosceneconfigpreset))
 
 </td>
 </tr>
@@ -317,7 +317,7 @@ Preset selection (see ["AudioSceneConfig::Preset"](MPEG-H-UI-Manager-XML-format#
 <td>paramInt</td>
 <td>
 
-Selection of accessibility mode (see ["Selection of accessibility mode"](MPEG-H-UI-Manager-XML-format#selection-of-accessibility-mode))
+Selection of accessibility mode (see ["Selection of accessibility mode"](#selection-of-accessibility-mode))
 
 </td>
 </tr>
@@ -430,7 +430,7 @@ The AudioSceneConfig XML message contains all necessary information required for
 
 The structure of the AudioSceneConfig XML message is presented in the following UML diagram:
 
-![](MPEG-H-UI-Manager-XML-format/ui_xml_uml.png)
+![img_ui_xml_uml.png](img_ui_xml_uml.png)
 
 The MPEG-H UI manager will provide an AudioSceneConfig XML message if:
 
@@ -496,7 +496,7 @@ The AudioSceneConfig XML message structure of the first layer is defined as foll
 <td>@uuid</td>
 <td>
 
-unique ID (see ["UUID / Content ID"](MPEG-H-UI-Manager-XML-format#uuid-content-id))
+unique ID (see ["UUID / Content ID"](#uuid-content-id))
 shall be used in associated ActionEvent messages
 
 </td>
@@ -516,7 +516,7 @@ shall be used in associated ActionEvent messages
 <td>DRCInfo</td>
 <td>
 
-List of available DRC effects (see ["Selection of DRC effect"](MPEG-H-UI-Manager-XML-format#selection-of-drc-effect))
+List of available DRC effects (see ["Selection of DRC effect"](#selection-of-drc-effect))
 
 </td>
 </tr>
@@ -525,7 +525,7 @@ List of available DRC effects (see ["Selection of DRC effect"](MPEG-H-UI-Manager
 <td>presets</td>
 <td>
 
-List of presets (see ["AudioSceneConfig::Preset"](MPEG-H-UI-Manager-XML-format#audiosceneconfigpreset))
+List of presets (see ["AudioSceneConfig::Preset"](#audiosceneconfigpreset))
 
 </td>
 </tr>
@@ -550,7 +550,7 @@ If the MPEG-H UI manager recognizes a configuration change in the MPEG-H Audio b
 XML example:
 
 ```xml
-<AudioSceneConfig uuid="12345678-1234-1234-1234-123456789012" version="0.9" configChanged="true" />
+<AudioSceneConfig uuid="12345678-1234-1234-1234-123456789012" version="9.0" configChanged="true" />
 ```
 
 > NOTE: An AudioSceneConfig XML message, containing _configChanged="true"_ parameter, does not contain a valid configuration. Only the _uuid_ attribute value shall be used if required. 
@@ -588,9 +588,9 @@ The structure of the _description_ XML element is defined as followed:
 </xs:complexType>
 ```
 
-Each preset element, audio element or audio element switch group can contain multi-lingual definitions for a custom label. The @langCode attribute of the "description" XML element defines the corresponding 3-letter language code ([iso639-2](https://www.loc.gov/standards/iso639-2/php/code_list.php)). 
+Each preset element, audio element or audio element switch group can contain multi-lingual definitions for a custom label. The @langCode attribute of the "description" XML element defines the corresponding 3-letter language code ([iso639-2][]). 
 
-The MPEG-H UI manager allows the selection of a preferred language for the labels (see ["Preferred audio language"](MPEG-H-UI-Manager-XML-format#preferred-audio-language)).
+The MPEG-H UI manager allows the selection of a preferred language for the labels (see ["Preferred audio language"](#preferred-audio-language)).
 
 XML example:
 
@@ -683,7 +683,7 @@ MPEG-H UI manager XML format defines following tables:
 
 #### ContentKindTable definition
 
-This table is based on the MPEG-H mae_contentKind table \[2\]
+This table is based on the MPEG-H mae_contentKind table<sup name="a1">[1](#f1)</sup>
 
 <div>
 <table>
@@ -777,7 +777,7 @@ _Reserved for future use_
 
 #### PresetTable definition
 
-This table is based on the MPEG-H mae_groupPresetKind table \[2\]
+This table is based on the MPEG-H mae_groupPresetKind table<sup name="a1">[1](#f1)</sup>
 
 <div>
 <table>
@@ -856,8 +856,6 @@ _Reserved for future use_
 
 #### SwitchKindTable definition
 
-This table is based on the MPEG-H <span dir="">mae_groupPresetKind</span> table \[2\]
-
 <div>
 <table>
 
@@ -918,13 +916,13 @@ XML example:
 </AudioSceneConfig>
 ```
 
-See ["Dynamic Range Control (DRC)"](MPEG-H-UI-Manager-XML-format#dynamic-range-control-drc) to get detailed information about MPEG-H DRC control. 
+See ["Dynamic Range Control (DRC)"](#dynamic-range-control-drc) to get detailed information about MPEG-H DRC control. 
 
 ## AudioSceneConfig::Preset
 
 ### Definition
 
-This part of the AudioSceneConfig contains collected information of a MPEG-H preset. If multiple presets are defined in the received MPEG-H Audio bitstream the AudioSceneConfig XML message will contain a list of AudioSceneConfig::Preset elements.
+This part of the AudioSceneConfig contains collected information of an MPEG-H preset. If multiple presets are defined in the received MPEG-H Audio bitstream the AudioSceneConfig XML message will contain a list of AudioSceneConfig::Preset elements.
 
 Each preset contains following information:
 
@@ -1030,8 +1028,7 @@ The XML example above describes an audio scene where 3 presets are defined by th
 
 MPEG-H UI renderer example:
 
-<!-- ![ui_xml_ui_preset.png](MPEG-H-UI-Manager-XML-format/ui_xml_ui_preset.png) -->
-<img src="MPEG-H-UI-Manager-XML-format/ui_xml_ui_preset.png" width="50%" />
+![img_ui_xml_ui_preset.png](img_ui_xml_ui_preset.png){width="50%"}
 
 ### ActionEvent
 
@@ -1127,11 +1124,11 @@ Each property contains property-related parameters and the following common para
 
 The prominence level property describes all parameters related to the gain control of an audio element or an audio element switch group in relation to the complete audio scene. If the prominence level is changed, the MPEG-H decoder also adjusts the gains of all other audio elements, so that the overall loudness of the audio scene stays constant.
 
-![ui_xml_prominence_handling.png](MPEG-H-UI-Manager-XML-format/ui_xml_prominence_handling.png)
+![ui_xml_prominence_handling.png](img_ui_xml_prominence_handling.png)
 
 The maximal allowed range prominence level is between -63 dB and 31 dB. A broadcaster can limit the allowed range by definition of min/max values for each audio element or audio element switch group.
 
-NOTE: The prominence level of -63 dB for an audio element or audio element switch group will be mapped to -infinity dB in the MPEG-H decoder as defined in [ISO/IEC 23008-3:2022](https://www.iso.org/standard/83525.html)
+NOTE: The prominence level of -63 dB for an audio element or audio element switch group will be mapped to -infinity dB in the MPEG-H decoder as defined in [ISO/IEC 23008-3:2022][isoiec23008-3]
 
 Prominence level property definition:
 
@@ -1214,8 +1211,7 @@ The XML example above defines the prominence property of an audio element or an 
 
 MPEG-H UI renderer example:
 
-<!-- ![ui_xml_ui_prominence.png](MPEG-H-UI-Manager-XML-format/ui_xml_ui_prominence.png) -->
-<img src="MPEG-H-UI-Manager-XML-format/ui_xml_ui_prominence.png" width="40%" />
+![img_ui_xml_ui_prominence.png](img_ui_xml_ui_prominence.png){width="40%"}
 
 #### ActionEvent
 
@@ -1420,9 +1416,9 @@ ActionEvent example to mute the audio element with id 1:
 
 #### Defintion
 
-![ui_xml_azimuth.png](MPEG-H-UI-Manager-XML-format/ui_xml_azimuth.png)
+![ui_xml_azimuth.png](img_ui_xml_azimuth.png)
 
-The AzimuthProperty allows the azimuth positioning of an audio element or an audio element switch group within the maximal allowed azimuth range between -180° and 180° as defined in [ISO/IEC 23008-3:2022](https://www.iso.org/standard/83525.html). A broadcaster can limit the allowed azimuth range by definition of min/max values for each audio element or audio element switch group.
+The AzimuthProperty allows the azimuth positioning of an audio element or an audio element switch group within the maximal allowed azimuth range between -180° and 180° as defined in [ISO/IEC 23008-3:2022][isoiec23008-3]. A broadcaster can limit the allowed azimuth range by definition of min/max values for each audio element or audio element switch group.
 
 Azimuth property definition:
 
@@ -1503,8 +1499,7 @@ The XML example above defines the azimuth property of an audio element or an aud
 
 MPEG-H UI renderer example:
 
-<!-- ![ui_xml_ui_azimuth.png](MPEG-H-UI-Manager-XML-format/ui_xml_ui_azimuth.png) -->
-<img src="MPEG-H-UI-Manager-XML-format/ui_xml_ui_azimuth.png" width="30%" />
+![img_ui_xml_ui_azimuth.png](img_ui_xml_ui_azimuth.png){width="30%"}
 
 ##### ActionEvent
 
@@ -1541,7 +1536,7 @@ MPEG-H UI renderer example:
 
 or
 
-= 63 [IIS_UIM_CMD_AUDIO_ELEMENT_SWITCH_AZIMUTH \_CHANGED]
+= 63 [IIS_UIM_CMD_AUDIO_ELEMENT_SWITCH_AZIMUTH_CHANGED]
 </td>
 </tr>
 
@@ -1568,9 +1563,9 @@ ActionEvent example to set the azimuth position of the audio element with id 1 t
 
 #### Definition
 
-![ui_xml_elevation.png](MPEG-H-UI-Manager-XML-format/ui_xml_elevation.png)
+![ui_xml_elevation.png](img_ui_xml_elevation.png)
 
-The ElevationProperty allows the elevation positioning of an audio element or an audio element switch group within the maximal allowed elevation range between -90° and 90° as defined in [ISO/IEC 23008-3:2022](https://www.iso.org/standard/83525.html). A broadcaster can limit the allowed elevation range by definition of min/max values for each audio element or audio element switch group.
+The ElevationProperty allows the elevation positioning of an audio element or an audio element switch group within the maximal allowed elevation range between -90° and 90° as defined in [ISO/IEC 23008-3:2022][isoiec23008-3]. A broadcaster can limit the allowed elevation range by definition of min/max values for each audio element or audio element switch group.
 
 Elevation property definition:
 
@@ -1651,8 +1646,7 @@ The XML example above defines the elevation property of an audio element or an a
 
 MPEG-H UI renderer example:
 
-<!-- ![ui_xml_ui_elevation.png](MPEG-H-UI-Manager-XML-format/ui_xml_ui_elevation.png) -->
-<img src="MPEG-H-UI-Manager-XML-format/ui_xml_ui_elevation.png" width="30%" />
+![img_ui_xml_ui_elevation.png](img_ui_xml_ui_elevation.png){width="30%"}
 
 #### ActionEvent
 
@@ -1778,7 +1772,7 @@ NOTE: If an audio element is not available the MPEG-H UI renderer shall not disp
 <td>prominenceLevelProp</td>
 <td>
 
-Prominence level property (see ["AudioSceneConfig::ProminenceLevelProperty"](MPEG-H-UI-Manager-XML-format#audiosceneconfigprominencelevelproperty))
+Prominence level property (see ["AudioSceneConfig::ProminenceLevelProperty"](#audiosceneconfigprominencelevelproperty))
 
 </td>
 </tr>
@@ -1787,7 +1781,7 @@ Prominence level property (see ["AudioSceneConfig::ProminenceLevelProperty"](MPE
 <td>mutingProp</td>
 <td>
 
-Muting property (see ["AudioSceneConfig::MutingProperty"](MPEG-H-UI-Manager-XML-format#audiosceneconfigmutingproperty))
+Muting property (see ["AudioSceneConfig::MutingProperty"](#audiosceneconfigmutingproperty))
 
 </td>
 </tr>
@@ -1796,7 +1790,7 @@ Muting property (see ["AudioSceneConfig::MutingProperty"](MPEG-H-UI-Manager-XML-
 <td>azimuthProp</td>
 <td>
 
-Azimuth property (see ["AudioSceneConfig::AzimuthProperty"](MPEG-H-UI-Manager-XML-format#audiosceneconfigazimuthproperty))
+Azimuth property (see ["AudioSceneConfig::AzimuthProperty"](#audiosceneconfigazimuthproperty))
 
 </td>
 </tr>
@@ -1805,7 +1799,7 @@ Azimuth property (see ["AudioSceneConfig::AzimuthProperty"](MPEG-H-UI-Manager-XM
 <td>elevationProp</td>
 <td>
 
-Elevation property (see ["AudioSceneConfig::ElevationProperty"](MPEG-H-UI-Manager-XML-format#audiosceneconfigelevationproperty))
+Elevation property (see ["AudioSceneConfig::ElevationProperty"](#audiosceneconfigelevationproperty))
 
 </td>
 </tr>
@@ -1864,8 +1858,7 @@ The XML example above defines an audio element with id = 123 and indicates that:
 
 MPEG-H UI renderer example:
 
-<!-- ![ui_xml_ui_audioelement.png](MPEG-H-UI-Manager-XML-format/ui_xml_ui_audioelement.png) -->
-<img src="MPEG-H-UI-Manager-XML-format/ui_xml_ui_audioelement.png" width="50%" />
+![img_ui_xml_ui_audioelement.png](img_ui_xml_ui_audioelement.png){width="50%"}
 
 ### ActionEvent
 
@@ -1957,7 +1950,7 @@ NOTE: If an audio element switch group is not available the MPEG-H UI renderer *
 <td>prominenceLevelProp</td>
 <td>
 
-Prominence level property (see ["AudioSceneConfig::ProminenceLevelProperty"](MPEG-H-UI-Manager-XML-format#audiosceneconfigprominencelevelproperty))
+Prominence level property (see ["AudioSceneConfig::ProminenceLevelProperty"](#audiosceneconfigprominencelevelproperty))
 
 </td>
 </tr>
@@ -1966,7 +1959,7 @@ Prominence level property (see ["AudioSceneConfig::ProminenceLevelProperty"](MPE
 <td>mutingProp</td>
 <td>
 
-Muting property (see ["AudioSceneConfig::MutingProperty"](MPEG-H-UI-Manager-XML-format#audiosceneconfigmutingproperty))
+Muting property (see ["AudioSceneConfig::MutingProperty"](#audiosceneconfigmutingproperty))
 
 </td>
 </tr>
@@ -1975,7 +1968,7 @@ Muting property (see ["AudioSceneConfig::MutingProperty"](MPEG-H-UI-Manager-XML-
 <td>azimuthProp</td>
 <td>
 
-Azimuth property (see ["AudioSceneConfig::AzimuthProperty"](MPEG-H-UI-Manager-XML-format#audiosceneconfigazimuthproperty))
+Azimuth property (see ["AudioSceneConfig::AzimuthProperty"](#audiosceneconfigazimuthproperty))
 
 </td>
 </tr>
@@ -1984,7 +1977,7 @@ Azimuth property (see ["AudioSceneConfig::AzimuthProperty"](MPEG-H-UI-Manager-XM
 <td>elevationProp</td>
 <td>
 
-Elevation property (see ["AudioSceneConfig::ElevationProperty"](MPEG-H-UI-Manager-XML-format#audiosceneconfigelevationproperty))
+Elevation property (see ["AudioSceneConfig::ElevationProperty"](audiosceneconfigelevationproperty))
 
 </td>
 </tr>
@@ -2159,8 +2152,7 @@ The XML example above defines an audio element switch group with id = 123 and in
 
 MPEG-H UI renderer example:
 
-<!-- ![ui_xml_ui_audiogroup.png](MPEG-H-UI-Manager-XML-format/ui_xml_ui_audiogroup.png) -->
-<img src="MPEG-H-UI-Manager-XML-format/ui_xml_ui_audiogroup.png" width="50%" />
+![img_ui_xml_ui_audiogroup.png](img_ui_xml_ui_audiogroup.png){width="50%"}
 
 ### ActionEvent
 
@@ -2316,14 +2308,11 @@ The MPEG-H UI manager interface allows for setting a list of preferred languages
 
 The following diagram shows the preferred language selection behavior:
 
-<!-- ![ui_xml_preferred_language_handling.png](MPEG-H-UI-Manager-XML-format/ui_xml_preferred_language_handling.png) -->
-<img src="MPEG-H-UI-Manager-XML-format/ui_xml_preferred_language_handling.png" width="70%" />
+![img_ui_xml_preferred_language_handling.png](img_ui_xml_preferred_language_handling.png){width="70%"}
 
 It is recommended to provide the selection of the preferred language as a system setting:
 
-<!-- ![ui_xml_ui_preferred_language.png](MPEG-H-UI-Manager-XML-format/ui_xml_ui_preferred_language.png)
-{height="400"} -->
-<img src="MPEG-H-UI-Manager-XML-format/ui_xml_ui_preferred_language.png" width="30%" />
+![img_ui_xml_ui_preferred_language.png](img_ui_xml_ui_preferred_language.png){width="30%"}
 
 # Preferred label language
 
@@ -2439,8 +2428,7 @@ If the playback device category is not fixed or unknown at the decoder, the MPEG
 
 Example of device category selection menu:
 
-<!-- ![ui_xml_ui_target_device.png](MPEG-H-UI-Manager-XML-format/ui_xml_ui_target_device.png) -->
-<img src="MPEG-H-UI-Manager-XML-format/ui_xml_ui_target_device.png" width="30%" />
+![img_ui_xml_ui_target_device.png](img_ui_xml_ui_target_device.png){width="30%"}
 
 To set the desired target loudness the ActionEvent XML message shall contain following information:
 
@@ -2556,8 +2544,7 @@ Supported accessibility modes:
 
 Example of accessibility mode selection menu:
 
-<!-- ![ui_xml_ui_accessibility_mode.png](MPEG-H-UI-Manager-XML-format/ui_xml_ui_accessibility_mode.png){height="250"} -->
-<img src="MPEG-H-UI-Manager-XML-format/ui_xml_ui_accessibility_mode.png" width="30%" />
+![img_ui_xml_ui_accessibility_mode.png](img_ui_xml_ui_accessibility_mode.png){width="30%"}
 
 The ActionEvent XML message contains:
 
@@ -2683,7 +2670,7 @@ NOTES:
 
 The special DRC effect ID value of -2 is used for falling back to the DRC effect that has been set at the decoder. This special value is the default value of the UI manager.
 
-The system framework shall provide the possibility to select the desired DRC effect type as a system-wide setting. Additionally to the user selection of a desired DRC effect type, the system framework can also provide a way for an automatic switch to a specific DRC effect type: e.g. selection of "NIGHT" DRC effect type for a specific time of day.
+The system framework shall provide the possibility to select the desired DRC effect type as a system-wide setting. Additionally to the user selection of a desired DRC effect type, the system framework can also provide a way for an automatic switch to a specific DRC effect type: e.g. selection of "NIGHT" DRC effect type for a specific time of the day.
 
 To set the DRC effect the ActionEvent shall contain following information:
 
@@ -2797,7 +2784,7 @@ To set the DRC boost and compress scaling factors, the ActionEvent shall contain
 <td>actionType</td>
 <td>
 
-= 11 [IIS_UIM_CMD_DRC_BOOST\]
+= 11 [IIS_UIM_CMD_DRC_BOOST]
 
 or
 
@@ -2961,8 +2948,7 @@ Example description:
 
 MPEG-H UI renderer example:
 
-<!-- ![ui_xml_ui_example1.png](MPEG-H-UI-Manager-XML-format/ui_xml_ui_example1.png) -->
-<img src="MPEG-H-UI-Manager-XML-format/ui_xml_ui_example1.png" width="50%" />
+![img_ui_xml_ui_example1.png](img_ui_xml_ui_example1.png){width="50%"}
 
 ## Example 2
 
@@ -3079,8 +3065,7 @@ Example description:
 
 MPEG-H UI renderer example:
 
-<!-- ![ui_xml_ui_example2.png](MPEG-H-UI-Manager-XML-format/ui_xml_ui_example2.png) -->
-<img src="MPEG-H-UI-Manager-XML-format/ui_xml_ui_example2.png" width="50%" />
+![img_ui_xml_ui_example2.png](img_ui_xml_ui_example2.png){width="50%"}
 
 
 ## Example 3
@@ -3194,8 +3179,7 @@ Example description:
 
 MPEG-H UI renderer example:
 
-<!-- ![ui_xml_ui_example3.png](MPEG-H-UI-Manager-XML-format/ui_xml_ui_example3.png) -->
-<img src="MPEG-H-UI-Manager-XML-format/ui_xml_ui_example3.png" width="50%" />
+![img_ui_xml_ui_example3.png](img_ui_xml_ui_example3.png){width="50%"}
 
 
 # Full UI manager XML schema
@@ -3415,4 +3399,10 @@ MPEG-H UI renderer example:
 
 # References
 
-[ISO/IEC 23008-3:2022](https://www.iso.org/standard/83525.html)
+<b id="f1">1</b>: [ISO/IEC 23008-3:2022][isoiec23008-3][↩](#a1)
+
+
+[GUID]: https://en.wikipedia.org/wiki/Globally_unique_identifier
+[iso639-2]: https://www.loc.gov/standards/iso639-2/php/code_list.php
+[isoiec23008-3]: https://www.iso.org/standard/83525.html
+[MPEG-H UI manager]: MPEG-H-UI-manager

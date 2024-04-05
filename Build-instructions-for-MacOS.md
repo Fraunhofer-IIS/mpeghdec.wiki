@@ -18,7 +18,6 @@ You need to have [CMake][] and [Xcode][] installed.
      - _lib/_ subfolder with the built project libraries
      - _bin/_ subfolder with the built project binaries (e.g. example programs)
      - _doc/_ subfolder with the generated Doxygen documentation
-     
 
 ## Toolchain files
 The parameter [`CMAKE_TOOLCHAIN_FILE`][CMAKE_TOOLCHAIN_FILE] is added in step 2 of the build instructions above and should point to a file containing a toolchain description. You can find more information on that topic [here](Toolchains).

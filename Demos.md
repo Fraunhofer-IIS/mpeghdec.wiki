@@ -1,2 +1,0 @@
-- [MPEG-H decoder](mpeghDecoder)
-- [MPEG-H UI manager](mpeghUiManager)

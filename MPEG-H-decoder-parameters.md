@@ -3,8 +3,8 @@ The MPEG-H decoder parameters can be set with the function <span dir="">`mpeghde
 # MPEG-D DRC
 
 In MPEG-H Audio, the MPEG-D Dynamic Range Control (DRC) standard provides tools for loudness and dynamic range control.\
-MPEG-D DRC is defined in [ISO/IEC 23003-4](https://www.iso.org/standard/75930.html). Its integration into MPEG-H 3D Audio is defined in Section 6 of [ISO/IEC 23008-3](https://www.iso.org/standard/83525.html).\
-For more information on MPEG-D DRC and MPEG-H Audio, please refer to the [MPEG-D DRC White Paper](https://mpeg.chiariglione.org/standards/mpeg-d/dynamic-range-control) and to section VI. of the [MPEG-H Audio IEEE Paper](https://www.iis.fraunhofer.de/content/dam/iis/en/doc/ame/Conference-Paper/BleidtR-IEEE-2017-Development-of-MPEG-H-TV-Audio-System-for-ATSC-3-0.pdf).
+MPEG-D DRC is defined in [ISO/IEC 23003-4:2020][isoiec23003-4]. Its integration into MPEG-H 3D Audio is defined in Section 6 of [ISO/IEC 23008-3:2022][isoiec23008-3].\
+For more information on MPEG-D DRC and MPEG-H Audio, please refer to the [MPEG-D DRC White Paper][mpegd-drc] and to section VI. of the [MPEG-H Audio IEEE Paper][mpegh-atsc].
 
 ## Loudness control
 
@@ -124,7 +124,7 @@ The album mode parameter should be set to enabled if songs of an album are playe
 
 # Recommendation on default values for MPEG-H decoder parameters
 
-According to the [ANSI/CTA-2075](https://shop.cta.tech/products/loudness-standard-for-over-the-top-television-and-online-video-distribution-for-mobile-and-fixed-devices-ansi-cta-2075) standard, the default value of the target loudness and DRC effect type parameters should be set dependent on the available transducer SPL range, which usually corresponds to the playback device class. DRC effect types that an end-user may be able to select should be only a subset of all possible values as described in the following table:
+According to the [ANSI/CTA-2075][ansicta-2075] standard, the default value of the target loudness and DRC effect type parameters should be set dependent on the available transducer SPL range, which usually corresponds to the playback device class. DRC effect types that an end-user may be able to select should be only a subset of all possible values as described in the following table:
 
 | device class | SPL range (CTA-2075) | target loudness | default DRC effect type | selectable DRC effect types |
 |--------------|----------------------|-----------------|-------------------------|-----------------------------|
@@ -138,8 +138,17 @@ According to the [ANSI/CTA-2075](https://shop.cta.tech/products/loudness-standar
 
 # Precedence of control data from MHAS packets
 
-All MPEG-H decoder parameters related to Loudness and Dynamic Range Control can be also set via MHAS packets of type `PACTYP_LOUDNESS_DRC`. These MHAS packets can be inserted by the [separate UI Manager module](MPEG-H-UI-Manager). In this case, the parameter values set via MHAS packets take precedence over the values set via the <span dir="">`mpeghdecoder_setParam()`</span> API function.
+All MPEG-H decoder parameters related to Loudness and Dynamic Range Control can be also set via MHAS packets of type `PACTYP_LOUDNESS_DRC`. These MHAS packets can be inserted by the [separate UI Manager module](MPEG-H-UI-manager). In this case, the parameter values set via MHAS packets take precedence over the values set via the <span dir="">`mpeghdecoder_setParam()`</span> API function.
 
-<b id="f1">1</b>: Note that LKFS and LUFS are equivalent units for loudness measurement. LKFS is specified in [ITU-R BS.1770](https://www.itu.int/rec/R-REC-BS.1770). LUFS is specified in [EBU R 128](https://tech.ebu.ch/docs/r/r128.pdf). This document uses LKFS.[↩](#a1)
+<b id="f1">1</b>: Note that LKFS and LUFS are equivalent units for loudness measurement. LKFS is specified in [ITU-R BS.1770][itu-r-bs-1770]. LUFS is specified in [EBU R 128][ebu-r-128]. This document uses LKFS.[↩](#a1)
 
 <b id="f2">2</b>: DRC sets either for ducking or for fading will be simultaneously applied to DRC sets for DRC. If both a DRC set for ducking and a DRC set for fading is selected, the DRC set for fading will be ignored.[↩](#a2)
+
+
+[isoiec23003-4]: https://www.iso.org/standard/75930.html
+[isoiec23008-3]: https://www.iso.org/standard/83525.html
+[mpegd-drc]: https://mpeg.chiariglione.org/standards/mpeg-d/dynamic-range-control
+[mpegh-atsc]: https://www.iis.fraunhofer.de/content/dam/iis/en/doc/ame/Conference-Paper/BleidtR-IEEE-2017-Development-of-MPEG-H-TV-Audio-System-for-ATSC-3-0.pdf
+[ansicta-2075]: https://shop.cta.tech/products/loudness-standard-for-over-the-top-television-and-online-video-distribution-for-mobile-and-fixed-devices-ansi-cta-2075
+[itu-r-bs-1770]: https://www.itu.int/rec/R-REC-BS.1770
+[ebu-r-128]: https://tech.ebu.ch/docs/r/r128.pdf
