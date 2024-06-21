@@ -13,7 +13,7 @@ The example program:
 - stores the processed MPEG-H Audio frames (incl. the MPEG-H UI packets) into an MP4 file
   - \[optional\] shows handling for the persistence cache (see _`persistFile`_ option)
 
-![](img_uim_example.png){width="70%"}
+<img src="img_uim_example.png" width="70%">
 
 # How to build
 
@@ -102,12 +102,12 @@ Each line of the interactivity script contains:
 ## Example
 
 ```plaintext
-<ActionEvent uuid="00000000-0000-0000-0000-000000000000" version="9.0" actionType="70" paramText="ger" paramInt="0" />
+<ActionEvent uuid="00000000-0000-0000-0000-000000000000" version="11.0" actionType="70" paramText="ger" paramInt="0" />
 <Sleep Frame="100">
-<ActionEvent uuid="12345678-1234-1234-1234-123456789012" version="9.0" actionType="30" paramInt="3" />
+<ActionEvent uuid="12345678-1234-1234-1234-123456789012" version="11.0" actionType="30" paramInt="3" />
 <Sleep Frame="130">
-<ActionEvent uuid="12345678-1234-1234-1234-123456789012" version="9.0" actionType="41" paramInt="1" paramFloat="-6.0" />
-<ActionEvent uuid="12345678-1234-1234-1234-123456789012" version="9.0" actionType="42" paramInt="2" paramFloat="160.0" />
+<ActionEvent uuid="12345678-1234-1234-1234-123456789012" version="11.0" actionType="41" paramInt="1" paramFloat="-6.0" />
+<ActionEvent uuid="12345678-1234-1234-1234-123456789012" version="11.0" actionType="42" paramInt="2" paramFloat="160.0" />
 ```
 
 In this interactivity script example the **mpeghUiManager** will:

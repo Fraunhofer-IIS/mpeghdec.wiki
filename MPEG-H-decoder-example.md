@@ -6,7 +6,7 @@ The example program:
 - decodes the extracted MPEG-H Audio frames to the PCM format according to the desired [target speaker layout](MPEG-H-decoder-target-layouts) and optionally sets [DRC and loudness decoding parameters](MPEG-H-decoder-parameters).
 - stores the decoded PCM data into a WAV file.
 
-![img_mpeghDecoder.png](img_mpeghDecoder.png){width="70%"}
+<img src="img_mpeghDecoder.png" width="70%">
 
 # How to build
 

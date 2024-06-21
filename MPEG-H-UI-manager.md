@@ -52,7 +52,7 @@ As explained in the "MPEG-H interactivity background" document, the MPEG-H recei
 - insert the user settings into the bitstream
 - perform persistency handling
 
-![img_UI_manager_overview.png](img_UI_manager_overview.png){width="70%"}
+<img src="img_UI_manager_overview.png" width="70%">
 
 Fig.: MPEG-H manager overview.
 
@@ -82,29 +82,29 @@ One of these implementation designs allows to implement the MPEG-H device connec
 - one device (e.g. Set-Top-Box or TV) receives the MPEG-H bitstream from the internet or from a broadcast channel and provides the MPEG-H User Interface handling
 - and a second device (e.g. soundbar or AVR), connected via HDMI or SPDIF, finally decodes the MPEG-H bitstream
 
-![img_UI_manager_integrating_1.png](img_UI_manager_integrating_1.png){width="70%"}
+<img src="img_UI_manager_integrating_1.png" width="70%">
 
 Fig: implementing MPEG-H UI handling in a Set-Top-Box and MPEG-H decoding on a TV.
 
 NOTE: HDMI transmission of an MPEG-H audio stream between devices is defined in the [IEC61937-13 standard][iec61937-13]
 
-![img_UI_manager_integrating_2.png](img_UI_manager_integrating_2.png){width="70%"}
+<img src="img_UI_manager_integrating_2.png" width="70%">
 
 Fig.: implementing MPEG-H UI handling in a TV and MPEG-H decoding on a connected soundbar.
 
 For devices implementing the complete MPEG-H integration (MPEG-H UI handling and MPEG-H decoding on the same device), the MPEG-H UI manager also allows for flexible integration based on the used system architecture requirements. Considering a device with integrated support for compressed audio decoding & playback on operating system layer (e.g. Android OS) and media transport handling on the application layer (e.g. ExoPlayer framework), the MPEG-H UI manager concept facilitates the integration effort. In this case the MPEG-H decoder will be integrated on the operating system layer together with other media codecs, and the MPEG-H UI manager on the app layer will handle media content transport and the user interface.
 
-![img_UI_manager_integrating_3.png](img_UI_manager_integrating_3.png){width="50%"}
+<img src="img_UI_manager_integrating_3.png" width="50%">
 
 Fig.: implementing MPEG-H UI handling on the application layer.
 
 In case a CE device platform features a dedicated processor for signal processing tasks (DSP), the MPEG-H UI manager component can be integrated, depending on the system requirements, either on the main CPU core, handling the operating system, or on a DSP core, handling the media codecs.
 
-![img_UI_manager_integrating_4.png](img_UI_manager_integrating_4.png){width="50%"}
+<img src="img_UI_manager_integrating_4.png" width="50%">
 
 Fig.: implementing MPEG-H UI handling on the CPU core and MPEG-H decoding on the DSP core.
 
-![img_UI_manager_integrating_5.png](img_UI_manager_integrating_5.png){width="50%"}
+<img src="img_UI_manager_integrating_5.png" width="50%">
 
 Fig.: implementing MPEG-H UI handling and MPEG-H decoding on the DSP core.
 
@@ -127,7 +127,7 @@ The MPEG-H UI manager has the following interfaces:
 
 For easy interfacing between the MPEG-H UI manager and the MPEG-H UI a 2-way MPEG-H UI XML protocol is defined.
 
-![img_UI_manager_xml_interface.png](img_UI_manager_xml_interface.png){width="30%"}
+<img src="img_UI_manager_xml_interface.png" width="30%">
 
 Fig.: MPEG-H UI manager XML interface.
 

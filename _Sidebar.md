@@ -14,6 +14,7 @@
 - [MPEG-H transport formats][]
 - [MPEG-H UI manager][MPEG-H UI manager]
 - [MPEG-H UI manager XML format][]
+- [MPEG-H UI manager XML format (deprecated V9.0)][]
 
 [Home]: Home
 [Build instructions]: Build-instructions
@@ -31,3 +32,4 @@
 [MPEG-H transport formats]: MPEG-H-transport-formats
 [MPEG-H UI manager]: MPEG-H-UI-manager
 [MPEG-H UI manager XML format]: MPEG-H-UI-manager-XML-format
+[MPEG-H UI manager XML format (deprecated V9.0)]: MPEG-H-UI-manager-XML-format-(deprecated-V9.0)
