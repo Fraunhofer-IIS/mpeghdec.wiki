@@ -102,15 +102,6 @@ Additional information about the supported transport formats can be found [here]
         apple-clang 12.0.5
     </td>
   </tr>
-  <tr>
-    <td><strong>Browser<br />(emscripten)</strong></td>
-    <td>
-        WASM
-    </td>
-    <td>
-        emcc 3.1.33
-    </td>
-  </tr>
 </table>
 
 Support for further platforms and architectures can be requested directly from [Fraunhofer IIS][mpegh-broadcast].
