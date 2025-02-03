@@ -76,7 +76,8 @@ Options are:
 </dt>
 <dd>
 
-\<path to output file\> : relative or absolute path to an output file which will contain the extracted AudioSceneConfiguration XML message.
+\<path to output file\> : relative or absolute path to an output file which will contain the extracted AudioSceneConfiguration XML message, in the format '[&lt;frame number&gt;] &lt;Audio Scene XML&gt;' where &lt;frame number&gt; is the frame number at which the &lt;Audio Scene XML&gt; is first applied.
+
 </dd>
 <dt>
 
@@ -87,6 +88,7 @@ Options are:
 
 \<path to persistence file\> : relative or absolute path to a file which will be used by mpeghUiManager to load and store the persistence cache of the MPEG-H UI manager.
 </dd>
+<dd>NOTE: The contents of this file influence the UI manager behavior.</dd>
 </dl>
 
 # Interactivity script
@@ -112,13 +114,13 @@ Each line of the interactivity script contains:
 
 In this interactivity script example the **mpeghUiManager** will:
 
-- apply the action event command at line #1 before processing the first MPEG-H Audio frame
+- apply the action event command at line #&#x2060;1 before processing the first MPEG-H Audio frame
   - this action event command will set the preferred audio language in MPEG-H UI manager to German language
-- skip 100 MPEG-H Audio frames before to apply the action event command at line #3
-  - the action event in line #3 will select the preset defined by preset ID 3
-- skip the next 30 MPEG-H Audio frames before applying the lines #5 and #6
-  - the action event in line #5 will set the prominence level of an audio element with ID 1 to -6 dB
-  - the action event in line #6 will set the azimuth position of an audio element with ID 2 to 160°
+- skip 100 MPEG-H Audio frames before to apply the action event command at line #&#x2060;3
+  - the action event in line #&#x2060;3 will select the preset defined by preset ID 3
+- skip the next 30 MPEG-H Audio frames before applying the lines #&#x2060;5 and #&#x2060;6
+  - the action event in line #&#x2060;5 will set the prominence level of an audio element with ID 1 to -6 dB
+  - the action event in line #&#x2060;6 will set the azimuth position of an audio element with ID 2 to 160°
 
 # Testing
 

@@ -67,6 +67,18 @@ Options are:
   <dd>&lt;sample number&gt; : seek in the bitstream from the ISOBMFF/MP4 sample number provided with '-sf' to the provided ISOBMFF/MP4 sample number.</dd>
   <dd>   NOTE: '-sf' must be set!</ddd>
 
+  <dt><strong>-script &lt;script file&gt;</strong></dt>
+  <dd>&lt;script file&gt; : This file contains a list of XML ActionEvent tags with support for an additional
+         	  '&lt;Sleep Frame="&lt;frame count&gt;" /&gt;' tag allowing to delay the successive ActionEvents by the given &lt;frame count&gt; of frames.</dd>
+
+  <dt><strong>-xmlSceneState &lt;state file&gt;</strong></dt>
+  <dd>&lt;state file&gt; : This file will contain a list of entries for every audio scene change, in the format '[&lt;frame number&gt;] &lt;Audio Scene XML&gt;' where &lt;frame number&gt; is the frame number at
+         	  which the &lt;Audio Scene XML&gt; is first applied.</dd>
+
+  <dt><strong>-persistFile &lt;persistency file&gt;</strong></dt>
+  <dd>&lt;persistency file&gt; : Binary file to read/write UI persistency data from/to.</dd>
+  <dd>NOTE: The contents of this file influence the UI manager behavior.</dd>
+
   <dt><strong>-h</strong></dt>
   <dd>show help.</dd>
 </dl>
