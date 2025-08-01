@@ -5,6 +5,7 @@ The example program:
 - takes an MP4 file, containing an MPEG-H audio track, as input and extracts the MPEG-H Audio frames from MP4 file format (using the **[mmtisobmff][]** project).
 - decodes the extracted MPEG-H Audio frames to the PCM format according to the desired [target speaker layout](MPEG-H-decoder-target-layouts) and optionally sets [DRC and loudness decoding parameters](MPEG-H-decoder-parameters).
 - stores the decoded PCM data into a WAV file.
+- optionally includes the same UI manager related interfaces as the stand-alone [MPEG H UI manager example](MPEG-H-UI-manager-example)
 
 <img src="img_mpeghDecoder.png" width="70%">
 
@@ -22,7 +23,7 @@ If the build process is successfully finished, the MPEG-H decoder command-line t
 
 # Usage
   ```
-  $ build/bin/mpeghDecoder [options] -if <path to input file> -of <path to output file>
+  $ build/bin/mpeghDecoder [options] -if <path to input file> -of <path to output file> [-bsof <path to bitstream output file>]
   ```
 
 <dl>
@@ -30,6 +31,8 @@ If the build process is successfully finished, the MPEG-H decoder command-line t
   <dd>relative or absolute path to an input MP4 file containing an MPEG-H audio track (in MHM1 or MHA1 format) to decode.</dd>
   <dt><strong>-of &lt;path to output file&gt;</strong></dt>
   <dd>relative or absolute path to an output WAV file which will contain the decoded PCM data.</dd>
+  <dt><strong>-bsof &lt;path to bitstream output file&gt;</strong></dt>
+  <dd>relative or absolute path to the output MP4 file which will contain the processed MPEG-H data</dd>
 </dl>
 
 Options are:
