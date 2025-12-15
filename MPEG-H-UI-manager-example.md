@@ -128,7 +128,7 @@ To test the MPEG-H UI manager handling with the provided command-line program ex
 
 Additionally you can:
 
-- visit [www.mpegh.com](https://mpegh.com/) to get further test material and information about [Fraunhofer MPEG-H trademark program](https://mpegh.com/trademark/) .
+- visit [www.mpegh.com](https://mpegh.com/) to get further test material and information about [Fraunhofer MPEG-H trademark program](https://mpegh.com/trademark/).
 - create your own test content using the [MPEG-H Authoring Suite](https://www.iis.fraunhofer.de/en/ff/amm/dl/software/mas.html).
 
 Example to test MPEG-H UI manager handling for the file provided in [test content repository](https://github.com/Fraunhofer-IIS/mpegh-test-content):

@@ -27,7 +27,7 @@ These are basic build instructions. For further information on your specific pla
      - _lib/_ subfolder with the built project libraries
      - _bin/_ subfolder with the built project binaries (e.g. example programs)
      - _doc/_ subfolder with the generated Doxygen documentation
-     
+
      NOTE: on Windows the output subfolder will additionally contain _Release_ or _Debug_ subfolder.
 
 ## Target-specific build instructions

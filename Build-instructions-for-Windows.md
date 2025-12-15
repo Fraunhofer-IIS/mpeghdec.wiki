@@ -18,7 +18,7 @@ You need to have [CMake][] and at least the [Visual Studio Build Tools][] instal
      - _lib/Release_ subfolder with the built project libraries
      - _bin/Release_ subfolder with the built project binaries (e.g. example programs)
      - _doc/Release_ subfolder with the generated Doxygen documentation
-     
+
     Change the [`--config`][CMake config] option if needed.
 
 If you need to build with a specific setting for the MSVC runtime library, please set the [`CMAKE_MSVC_RUNTIME_LIBRARY`][CMAKE_MSVC_RUNTIME_LIBRARY] cache variable in step 2.

@@ -3,7 +3,7 @@
 <table>
   <tr>
     <td>ASI</td>
-    <td>Audio Scene Information; a technical term (AudioSceneInfo) related to MAE/Metadata Audio Elements. The term is described in chapter 15 of the MPEG-H standard. An ASI will for example describe the audio objects available, including their properties.</td>
+    <td>Audio Scene Information; a technical term (AudioSceneInfo) related to MAE/Metadata Audio Elements. The term is described in chapter 15 of the MPEG-H standard. An ASI will for example describe the audio objects available, including their properties.</td>
   </tr>
 <tr>
     <td>MAE</td>
@@ -45,8 +45,8 @@ In the current document the term "MPEG-H" refers to MPEG-H Part 3: 3D audio.</td
 
 # Introduction and scope of this document
 
-As explained in the "MPEG-H interactivity background" document, the MPEG-H receiver ecosystem defines the MPEG-H UI manager component, which is responsible to handle all MPEG-H UI related tasks: 
-- extract the audio scene information from the MPEG-H bitstream and provide this information in a compact form to the component, which is responsible to present this information to the user and to interact with the user (MPEG-H UI renderer) 
+As explained in the "MPEG-H interactivity background" document, the MPEG-H receiver ecosystem defines the MPEG-H UI manager component, which is responsible to handle all MPEG-H UI related tasks:
+- extract the audio scene information from the MPEG-H bitstream and provide this information in a compact form to the component, which is responsible to present this information to the user and to interact with the user (MPEG-H UI renderer)
 - provide an interface to receive the user interaction from the MPEG-H UI renderer
 - provide an interface to receive the user / system preferred settings
 - insert the user settings into the bitstream

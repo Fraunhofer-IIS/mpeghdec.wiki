@@ -1,5 +1,5 @@
 
-> [!WARNING]  
+> [!WARNING]
 > This MPEG-H UI XML format version is deprecated for **mpeghdec** release > r1.0.0.
 
 # Glossary
@@ -89,7 +89,7 @@ This document describes the XML based interface of the MPEG-H UI manager compone
 
 # MPEG-H UI manager XML interface
 
-The UI manager provides a simple two-way XML https://www.w3.org/XML/ interface: 
+The UI manager provides a simple two-way XML https://www.w3.org/XML/ interface:
 
 * to describe the Audio Scene Configuration to be used for MPEG-H UI renderer implementation
 * to describe the format of user settings, also called user interaction events
@@ -106,19 +106,19 @@ The UI manager provides a simple two-way XML https://www.w3.org/XML/ interface:�
 
 Both, AudioSceneConfig XML and ActionEvent XML messages, contain a mandatory @uuid attribute, describing the relation of the XML messages to an associated bitstream content (content ID).
 
-All generated AudioSceneConfig XML messages will contain this attribute to allow the MPEG-H UI renderer implementation to uniquely address the corresponding ActionEvent messages. 
+All generated AudioSceneConfig XML messages will contain this attribute to allow the MPEG-H UI renderer implementation to uniquely address the corresponding ActionEvent messages.
 
-The format of the @uuid attribute is based on [GUID][] type:
+The format of the @uuid attribute is based on [GUID][] type:
 
 ```xml
 <xs:simpleType name="guid">
   <xs:restriction base="xs:string">
-     <xs:pattern value="(\[0-9a-fA-F\])\{8\}-(\[0-9a-fA-F\])\{4\}-(\[0-9a-fA-F\])\{4\}-(\[0-9a-fA-F\])\{4\}-(\[0-9a-fA-F\])\{12\}"/>
+    <xs:pattern value="(\[0-9a-fA-F\])\{8\}-(\[0-9a-fA-F\])\{4\}-(\[0-9a-fA-F\])\{4\}-(\[0-9a-fA-F\])\{4\}-(\[0-9a-fA-F\])\{12\}"/>
   </xs:restriction>
 </xs:simpleType>
 ```
 
-The MPEG-H UI manager generates the current content ID (@uuid attribute value) based on the content metadata (ASI ID) which uniquely defines a corresponding content. This metadata is generated during MPEG-H authoring. 
+The MPEG-H UI manager generates the current content ID (@uuid attribute value) based on the content metadata (ASI ID) which uniquely defines a corresponding content. This metadata is generated during MPEG-H authoring.
 
 The MPEG-H UI manager defines a special UUID (@uuid == 00000000-0000-0000-0000-000000000000) to be used in the ActionEvent XML message to set the MPEG-H UI manager system settings like the preferred audio language.
 
@@ -126,7 +126,7 @@ NOTE: the MPEG-H UI manager accepts only the ActionEvents messages with the same
 
 # ActionEvent XML message
 
-The ActionEvent XML message can be used to trigger an interactivity related task in the MPEG-H UI manager: 
+The ActionEvent XML message can be used to trigger an interactivity related task in the MPEG-H UI manager:
 
 * Preset selection
 * Changing the prominence level / position of an audio element
@@ -144,15 +144,15 @@ The ActionEvent XML message has a simple structure:
 
 ```xml
 <xs:element name="ActionEvent">
-   <xs:complexType>
-      <xs:attribute name="uuid" type="xs:ID" use="required"/>
-      <xs:attribute name="version" use="required" fixed="9.0"/>
-      <xs:attribute name="actionType" type="xs:int" use="required"/>
-      <xs:attribute name="paramInt" type="xs:int"/>
-      <xs:attribute name="paramFloat" type="xs:decimal"/>
-      <xs:attribute name="paramText" type="xs:string"/>
-      <xs:attribute name="paramBool" type="xs:boolean"/>
-   </xs:complexType>
+  <xs:complexType>
+    <xs:attribute name="uuid" type="xs:ID" use="required"/>
+    <xs:attribute name="version" use="required" fixed="9.0"/>
+    <xs:attribute name="actionType" type="xs:int" use="required"/>
+    <xs:attribute name="paramInt" type="xs:int"/>
+    <xs:attribute name="paramFloat" type="xs:decimal"/>
+    <xs:attribute name="paramText" type="xs:string"/>
+    <xs:attribute name="paramBool" type="xs:boolean"/>
+  </xs:complexType>
 </xs:element>
 ```
 
@@ -203,7 +203,7 @@ unique identifier (see ["UUID / Content ID"](#uuid-content-id))
 
 > NOTE: the @paramInt, @paramFloat, @paramText and @paramBool attributes are <span dir="">optional</span>. The appearance of these attributes depends on the corresponding @actionType command. See the table below
 
-Following table defines all allowed MPEG-H UI manager commands: 
+Following table defines all allowed MPEG-H UI manager commands:
 
 <div>
 <table>
@@ -423,7 +423,7 @@ Selection of accessibility mode (see ["Selection of accessibility mode"](#select
 </table>
 </div>
 
-> NOTE: Any ActionEvent XML message with an @actionType value, not defined in this table, will be ignored. 
+> NOTE: Any ActionEvent XML message with an @actionType value, not defined in this table, will be ignored.
 
 > NOTE: If the action type ID is marked as a system setting in the table above, the @uuid attribute value in the ActionEvent XML message must be set to 00000000-0000-0000-0000-000000000000
 
@@ -446,7 +446,7 @@ The MPEG-H UI manager will provide an AudioSceneConfig XML message if:
 
 ## AudioSceneConfig root element
 
-The AudioSceneConfig root element contains: 
+The AudioSceneConfig root element contains:
 
 * list of available DRC effects
 * description of available presets
@@ -457,28 +457,28 @@ The AudioSceneConfig XML message structure of the first layer is defined as foll
 
 ```xml
 <xs:element name="AudioSceneConfig">
-   <xs:annotation>
-      <xs:documentation>audio scene content description</xs:documentation>
-   </xs:annotation>
-   <xs:complexType>
-      <xs:sequence minOccurs="0" maxOccurs="1">
-         <xs:element name="DRCInfo" type="DRCInfo"/>
-         <xs:element name="presets">
-            <xs:complexType>
-               <xs:sequence>
-                  <xs:element name="preset" type="Preset" minOccurs="0" maxOccurs="unbounded"/>
-               </xs:sequence>
-            </xs:complexType>
-         </xs:element>
-         <xs:choice minOccurs="0" maxOccurs="unbounded">
-            <xs:element name="audioElement" type="AudioElement"/>
-            <xs:element name="audioElementSwitch" type="AudioElementSwitch"/>
-         </xs:choice>
-      </xs:sequence>
-      <xs:attribute name="uuid" type="guid" use="required"/>
-      <xs:attribute name="version" use="required" fixed="9.0"/>
-      <xs:attribute name="configChanged" type="xs:boolean" use="required" />
-   </xs:complexType>
+  <xs:annotation>
+    <xs:documentation>audio scene content description</xs:documentation>
+  </xs:annotation>
+  <xs:complexType>
+    <xs:sequence minOccurs="0" maxOccurs="1">
+      <xs:element name="DRCInfo" type="DRCInfo"/>
+      <xs:element name="presets">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="preset" type="Preset" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="audioElement" type="AudioElement"/>
+        <xs:element name="audioElementSwitch" type="AudioElementSwitch"/>
+      </xs:choice>
+    </xs:sequence>
+    <xs:attribute name="uuid" type="guid" use="required"/>
+    <xs:attribute name="version" use="required" fixed="9.0"/>
+    <xs:attribute name="configChanged" type="xs:boolean" use="required" />
+  </xs:complexType>
 </xs:element>
 ```
 
@@ -548,7 +548,7 @@ List of presets (see ["AudioSceneConfig::Preset"](#audiosceneconfigpreset))
 
 ## Config change
 
-If the MPEG-H UI manager recognizes a configuration change in the MPEG-H Audio bitstream, the MPEG-H UI manager generates an AudioSceneConfig XML message, containing _configChanged="true"_ parameter to indicate a new configuration. This can be used by the system to perform some customer-specific system setting logic.
+If the MPEG-H UI manager recognizes a configuration change in the MPEG-H Audio bitstream, the MPEG-H UI manager generates an AudioSceneConfig XML message, containing _configChanged="true"_ parameter to indicate a new configuration. This can be used by the system to perform some customer-specific system setting logic.
 
 XML example:
 
@@ -556,7 +556,7 @@ XML example:
 <AudioSceneConfig uuid="12345678-1234-1234-1234-123456789012" version="9.0" configChanged="true" />
 ```
 
-> NOTE: An AudioSceneConfig XML message, containing _configChanged="true"_ parameter, does not contain a valid configuration. Only the _uuid_ attribute value shall be used if required. 
+> NOTE: An AudioSceneConfig XML message, containing _configChanged="true"_ parameter, does not contain a valid configuration. Only the _uuid_ attribute value shall be used if required.
 
 ## Label description
 
@@ -567,31 +567,31 @@ The MPEG-H UI manager XML interface provides two options to describe the labels 
 
 ### Custom label description
 
-The "custom label" is a broadcaster-defined description for the labels. 
+The "custom label" is a broadcaster-defined description for the labels.
 
 The structure of the _description_ XML element is defined as followed:
 
 ```xml
 <xs:complexType name="CustomDescriptor">
-   <xs:sequence>
-      <xs:element name="description" type="LocalizedString" maxOccurs="unbounded"/>
-   </xs:sequence>
+  <xs:sequence>
+    <xs:element name="description" type="LocalizedString" maxOccurs="unbounded"/>
+  </xs:sequence>
 </xs:complexType>
 <xs:simpleType name="ISO639-2_3-letter-code">
-   <xs:restriction base="xs:string">
-      <xs:pattern value="\[a-z\]\[a-z\]\[a-z\]"/>
-   </xs:restriction>
+  <xs:restriction base="xs:string">
+    <xs:pattern value="\[a-z\]\[a-z\]\[a-z\]"/>
+  </xs:restriction>
 </xs:simpleType>
 <xs:complexType name="LocalizedString">
-   <xs:simpleContent>
-      <xs:extension base="xs:string">
-         <xs:attribute name="langCode" type="ISO639-2_3-letter-code" use="required"/>
-      </xs:extension>
-   </xs:simpleContent>
+  <xs:simpleContent>
+    <xs:extension base="xs:string">
+      <xs:attribute name="langCode" type="ISO639-2_3-letter-code" use="required"/>
+    </xs:extension>
+  </xs:simpleContent>
 </xs:complexType>
 ```
 
-Each preset element, audio element or audio element switch group can contain multi-lingual definitions for a custom label. The @langCode attribute of the "description" XML element defines the corresponding 3-letter language code ([iso639-2][]). 
+Each preset element, audio element or audio element switch group can contain multi-lingual definitions for a custom label. The @langCode attribute of the "description" XML element defines the corresponding 3-letter language code ([iso639-2][]).
 
 The MPEG-H UI manager allows the selection of a preferred language for the labels (see ["Preferred audio language"](#preferred-audio-language)).
 
@@ -615,15 +615,15 @@ All label description tables in AudioSceneConfig are based on the AudioSceneConf
 
 ```xml
 <xs:complexType name="AbstractTable">
-   <xs:attribute name="code" use="required">
-      <xs:simpleType>
-         <xs:restriction base="xs:unsignedByte">
-            <xs:minInclusive value="0"/>
-            <xs:maxInclusive value="255"/>
-         </xs:restriction>
-      </xs:simpleType>
-   </xs:attribute>
-   <xs:attribute name="alias" type="xs:string"/>
+  <xs:attribute name="code" use="required">
+    <xs:simpleType>
+      <xs:restriction base="xs:unsignedByte">
+        <xs:minInclusive value="0"/>
+        <xs:maxInclusive value="255"/>
+      </xs:restriction>
+    </xs:simpleType>
+  </xs:attribute>
+  <xs:attribute name="alias" type="xs:string"/>
 </xs:complexType>
 ```
 
@@ -657,11 +657,11 @@ Additionally to the attributes defined by the AudioSceneConfig::AbstractTable ty
 
 ```xml
 <xs:complexType name="SomeTable">
-   <xs:complexContent>
-      <xs:extension base="AbstractTable">
-         <xs:attribute name="table" type="xs:string" use="required" fixed="SomeTable"/>
-      </xs:extension>
-   </xs:complexContent>
+  <xs:complexContent>
+    <xs:extension base="AbstractTable">
+      <xs:attribute name="table" type="xs:string" use="required" fixed="SomeTable"/>
+    </xs:extension>
+  </xs:complexContent>
 </xs:complexType>
 ```
 
@@ -778,7 +778,7 @@ _Reserved for future use_
 </table>
 </div>
 
-#### PresetTable definition
+#### PresetTable definition
 
 This table is based on the MPEG-H mae_groupPresetKind table<sup name="a1">[1](#f1)</sup>
 
@@ -895,31 +895,30 @@ This XML element of the AudioSceneConfig provides a list of the available DRC ef
 
 ```xml
 <xs:complexType name="DRCInfo">
-   <xs:sequence minOccurs="0" maxOccurs="16">
-      <xs:element name="drcSetEffectAvailable">
-         <xs:complexType>
-            <xs:attribute name="index" type="xs:unsignedInt" use="required"/>
-         </xs:complexType>
-      </xs:element>
-   </xs:sequence>
+  <xs:sequence minOccurs="0" maxOccurs="16">
+    <xs:element name="drcSetEffectAvailable">
+      <xs:complexType>
+        <xs:attribute name="index" type="xs:unsignedInt" use="required"/>
+      </xs:complexType>
+    </xs:element>
+  </xs:sequence>
 </xs:complexType>
 ```
 
 XML example:
 
 ```xml
-<AudioSceneConfig ...
-   ...
-   <DRCInfo>
-      <drcSetEffectAvailable index="0"/>
-      <drcSetEffectAvailable index="1"/>
-      <drcSetEffectAvailable index="5"/>
-   </DRCInfo>
-   ...
+<AudioSceneConfig>
+  <DRCInfo>
+    <drcSetEffectAvailable index="0"/>
+    <drcSetEffectAvailable index="1"/>
+    <drcSetEffectAvailable index="5"/>
+  </DRCInfo>
+  ...
 </AudioSceneConfig>
 ```
 
-See ["Dynamic Range Control (DRC)"](#dynamic-range-control-drc) to get detailed information about MPEG-H DRC control. 
+See ["Dynamic Range Control (DRC)"](#dynamic-range-control-drc) to get detailed information about MPEG-H DRC control.
 
 ## AudioSceneConfig::Preset
 
@@ -931,14 +930,14 @@ Each preset contains following information:
 
 ```xml
 <xs:complexType name="Preset">
-   <xs:sequence>
-      <xs:element name="kind" type="PresetTable" minOccurs="0"/>
-      <xs:element name="customKind" type="CustomDescriptor" minOccurs="0"/>
-   </xs:sequence>
-   <xs:attribute name="id" type="xs:int" use="required"/>
-   <xs:attribute name="isActive" type="xs:boolean" use="required"/>
-   <xs:attribute name="isAvailable" type="xs:boolean" use="required"/>
-   <xs:attribute name="isDefault" type="xs:boolean" use="required"/>
+  <xs:sequence>
+    <xs:element name="kind" type="PresetTable" minOccurs="0"/>
+    <xs:element name="customKind" type="CustomDescriptor" minOccurs="0"/>
+  </xs:sequence>
+  <xs:attribute name="id" type="xs:int" use="required"/>
+  <xs:attribute name="isActive" type="xs:boolean" use="required"/>
+  <xs:attribute name="isAvailable" type="xs:boolean" use="required"/>
+  <xs:attribute name="isDefault" type="xs:boolean" use="required"/>
 </xs:complexType>
 ```
 
@@ -1007,18 +1006,18 @@ XML example:
 ...
 <preset id="1" isActive="true" isAvailable="true" isDefault="false">
   <customKind>
-     <description langCode="eng">Broadcast</description>
-   </customKind>
+    <description langCode="eng">Broadcast</description>
+  </customKind>
 </preset>
 <preset id="2" isActive="false" isAvailable="true" isDefault="true">
-   <customKind>
-     <description langCode="eng">Live</description>
-   </customKind>
+  <customKind>
+    <description langCode="eng">Live</description>
+  </customKind>
 </preset>
 <preset id="3" isActive="false" isAvailable="true" isDefault="false">
-   <customKind>
-     <description langCode="eng">Teamradio</description>
-   </customKind>
+  <customKind>
+    <description langCode="eng">Teamradio</description>
+  </customKind>
 </preset>
 ...
 ```
@@ -1027,7 +1026,7 @@ The XML example above describes an audio scene where 3 presets are defined by th
 
 * preset 1 is labeled as "Broadcast" and is currently active
 * preset 2 is labeled as "Live" and is defined to be the default preset
-* preset 3 is labeled as "Teamradio" 
+* preset 3 is labeled as "Teamradio"
 
 MPEG-H UI renderer example:
 
@@ -1035,7 +1034,7 @@ MPEG-H UI renderer example:
 
 ### ActionEvent
 
-The associated ActionEvent XML message parameter: 
+The associated ActionEvent XML message parameter:
 
 <div>
 <table>
@@ -1074,7 +1073,7 @@ The associated ActionEvent XML message parameter: 
 </table>
 </div>
 
-> NOTE: The selection of a preset triggers the generation of a new AudioSceneConfig XML message after the MPEG-H UI manager performs the preset selection 
+> NOTE: The selection of a preset triggers the generation of a new AudioSceneConfig XML message after the MPEG-H UI manager performs the preset selection.
 
 ActionEvent XML message example to select the "Teamradio" preset from the above example:
 
@@ -1084,7 +1083,7 @@ ActionEvent XML message example to select the "Teamradio" preset from the above 
 
 ## Properties of AudioSceneConfig::audioElement and AudioSceneConfig::audioElementSwitch
 
-An audio element and an audio element switch group can contain the following properties: 
+An audio element and an audio element switch group can contain the following properties:
 
 * Prominence level property
 * Muting property
@@ -1095,7 +1094,7 @@ Each property contains property-related parameters and the following common para
 
 ```xml
 <xs:complexType name="PropertyCommon">
-   <xs:attribute name="isActionAllowed" type="xs:boolean" use="required"/>
+  <xs:attribute name="isActionAllowed" type="xs:boolean" use="required"/>
 </xs:complexType>
 ```
 
@@ -1137,17 +1136,17 @@ Prominence level property definition:
 
 ```xml
 <xs:complexType name="PropertyCommon">
-   <xs:attribute name="isActionAllowed" type="xs:boolean" use="required"/>
+  <xs:attribute name="isActionAllowed" type="xs:boolean" use="required"/>
 </xs:complexType>
 <xs:complexType name="ProminenceLevelProperty">
-   <xs:complexContent>
-      <xs:extension base="PropertyCommon">
-         <xs:attribute name="min" type="xs:decimal" use="required"/>
-         <xs:attribute name="max" type="xs:decimal" use="required"/>
-         <xs:attribute name="val" type="xs:decimal" use="required"/>
-         <xs:attribute name="def" type="xs:decimal" use="required"/>
-      </xs:extension>
-   </xs:complexContent>
+  <xs:complexContent>
+    <xs:extension base="PropertyCommon">
+      <xs:attribute name="min" type="xs:decimal" use="required"/>
+      <xs:attribute name="max" type="xs:decimal" use="required"/>
+      <xs:attribute name="val" type="xs:decimal" use="required"/>
+      <xs:attribute name="def" type="xs:decimal" use="required"/>
+    </xs:extension>
+  </xs:complexContent>
 </xs:complexType>
 ```
 
@@ -1193,7 +1192,7 @@ Prominence level property definition:
 </table>
 </div>
 
-> RECOMMENDATION: If the isActionAllowed parameter is set to "false" the MPEG-H renderer **shall** mark a used UI element for the prominence level as inactive or **shall not** render this UI element for the related audio element or audio element switch group. 
+> RECOMMENDATION: If the isActionAllowed parameter is set to "false" the MPEG-H renderer **shall** mark a used UI element for the prominence level as inactive or **shall not** render this UI element for the related audio element or audio element switch group.
 
 #### Example
 
@@ -1218,7 +1217,7 @@ MPEG-H UI renderer example:
 
 #### ActionEvent
 
-The associated ActionEvent XML message parameter: 
+The associated ActionEvent XML message parameter:
 
 <div>
 <table>
@@ -1286,15 +1285,15 @@ Muting property definition:
 
 ```xml
 <xs:complexType name="PropertyCommon">
-   <xs:attribute name="isActionAllowed" type="xs:boolean" use="required"/>
+  <xs:attribute name="isActionAllowed" type="xs:boolean" use="required"/>
 </xs:complexType>
 <xs:complexType name="MutingProperty">
-   <xs:complexContent>
-      <xs:extension base="PropertyCommon">
-         <xs:attribute name="val" type="xs:boolean" use="required"/>
-         <xs:attribute name="def" type="xs:boolean" use="required"/>
-      </xs:extension>
-   </xs:complexContent>
+  <xs:complexContent>
+    <xs:extension base="PropertyCommon">
+      <xs:attribute name="val" type="xs:boolean" use="required"/>
+      <xs:attribute name="def" type="xs:boolean" use="required"/>
+    </xs:extension>
+  </xs:complexContent>
 </xs:complexType>
 ```
 
@@ -1353,7 +1352,7 @@ The XML example above defines the muting property of an audio element or an audi
 
 #### ActionEvent
 
-The associated ActionEvent XML message parameter: 
+The associated ActionEvent XML message parameter:
 
 <div>
 <table>
@@ -1427,18 +1426,18 @@ Azimuth property definition:
 
 ```xml
 <xs:complexType name="PropertyCommon">
-   <xs:attribute name="isActionAllowed" type="xs:boolean" use="required"/>
+  <xs:attribute name="isActionAllowed" type="xs:boolean" use="required"/>
 </xs:complexType>
 <xs:complexType name="AzimuthProperty">
-   <xs:complexContent>
-      <xs:extension base="PropertyCommon">
-         <xs:attribute name="min" type="xs:decimal" use="required"/>
-         <xs:attribute name="max" type="xs:decimal" use="required"/>
-         <xs:attribute name="val" type="xs:decimal" use="required"/>
-         <xs:attribute name="def" type="xs:decimal" use="required"/>
-      </xs:extension>
-   </xs:complexContent>
-</xs:complexType> 
+  <xs:complexContent>
+    <xs:extension base="PropertyCommon">
+      <xs:attribute name="min" type="xs:decimal" use="required"/>
+      <xs:attribute name="max" type="xs:decimal" use="required"/>
+      <xs:attribute name="val" type="xs:decimal" use="required"/>
+      <xs:attribute name="def" type="xs:decimal" use="required"/>
+    </xs:extension>
+  </xs:complexContent>
+</xs:complexType>
 ```
 
 <div>
@@ -1574,17 +1573,17 @@ Elevation property definition:
 
 ```xml
 <xs:complexType name="PropertyCommon">
-   <xs:attribute name="isActionAllowed" type="xs:boolean" use="required"/>
+  <xs:attribute name="isActionAllowed" type="xs:boolean" use="required"/>
 </xs:complexType>
 <xs:complexType name="ElevationProperty">
-   <xs:complexContent>
-      <xs:extension base="PropertyCommon">
-         <xs:attribute name="min" type="xs:decimal" use="required"/>
-         <xs:attribute name="max" type="xs:decimal" use="required"/>
-         <xs:attribute name="val" type="xs:decimal" use="required"/>
-         <xs:attribute name="def" type="xs:decimal" use="required"/>
-      </xs:extension>
-   </xs:complexContent>
+  <xs:complexContent>
+    <xs:extension base="PropertyCommon">
+      <xs:attribute name="min" type="xs:decimal" use="required"/>
+      <xs:attribute name="max" type="xs:decimal" use="required"/>
+      <xs:attribute name="val" type="xs:decimal" use="required"/>
+      <xs:attribute name="def" type="xs:decimal" use="required"/>
+    </xs:extension>
+  </xs:complexContent>
 </xs:complexType>
 ```
 
@@ -1712,7 +1711,7 @@ ActionEvent example to set the elevation position of the audio element with id 1
 
 ### Defintion
 
-This part of the audio scene configuration describes all parameters related to an audio element: 
+This part of the audio scene configuration describes all parameters related to an audio element:
 
 * Audio element availability
 * Prominence level property
@@ -1720,20 +1719,20 @@ This part of the audio scene configuration describes all parameters related to a
 * Azimuth property
 * Elevation property
 
-Each audio element contains the following information: 
+Each audio element contains the following information:
 
 ```xml
 <xs:complexType name="AudioElement">
-   <xs:sequence>
-      <xs:element name="prominenceLevelProp" type="ProminenceLevelProperty" minOccurs="0"/>
-      <xs:element name="mutingProp" type="MutingProperty" minOccurs="0"/>
-      <xs:element name="azimuthProp" type="AzimuthProperty" minOccurs="0"/>
-      <xs:element name="elevationProp" type="ElevationProperty" minOccurs="0"/>
-      <xs:element name="kind" type="AudioElementKind" minOccurs="0"/>
-      <xs:element name="customKind" type="CustomAudioElementKind" minOccurs="0"/>
-   </xs:sequence>
-   <xs:attribute name="id" type="xs:int" use="required"/>
-   <xs:attribute name="isAvailable" type="xs:boolean" use="required"/>
+  <xs:sequence>
+    <xs:element name="prominenceLevelProp" type="ProminenceLevelProperty" minOccurs="0"/>
+    <xs:element name="mutingProp" type="MutingProperty" minOccurs="0"/>
+    <xs:element name="azimuthProp" type="AzimuthProperty" minOccurs="0"/>
+    <xs:element name="elevationProp" type="ElevationProperty" minOccurs="0"/>
+    <xs:element name="kind" type="AudioElementKind" minOccurs="0"/>
+    <xs:element name="customKind" type="CustomAudioElementKind" minOccurs="0"/>
+  </xs:sequence>
+  <xs:attribute name="id" type="xs:int" use="required"/>
+  <xs:attribute name="isAvailable" type="xs:boolean" use="required"/>
 </xs:complexType>
 ```
 
@@ -1822,7 +1821,7 @@ Elevation property (see ["AudioSceneConfig::ElevationProperty"](#audiosceneconfi
 
 ### @langCode attribute in AudioSceneConfig::AudioElementKind and AudioSceneConfig::CustomAudioElementKind
 
-The @langCode attribute of an audio element will be used to describe the language of the associated audio content. This information can be used by the MPEG-H UI renderer to visualize the language of the associated audio content: e.g. drawing a country flag 
+The @langCode attribute of an audio element will be used to describe the language of the associated audio content. This information can be used by the MPEG-H UI renderer to visualize the language of the associated audio content: e.g. drawing a country flag.
 
 ### Example
 
@@ -1831,13 +1830,13 @@ XML example of an audio element with prominence level and elevation properties:
 ```xml
 ...
 <audioElement id="123" isAvailable="true">
-   <prominenceLevelProp isActionAllowed="true" min="-20.0" max="12.0" val="-6.0" def="0.0" />
-   <elevationProp isActionAllowed="true" min="0.0" max="60.0" val="45.0" def="0.0" />
-   <customKind langCode="ger">
-      <description langCode="ger">Kommentator</description>
-      <description langCode="eng">Commentator</description>
-      <description langCode="ita">Commentatore</description>
-   </customKind>
+  <prominenceLevelProp isActionAllowed="true" min="-20.0" max="12.0" val="-6.0" def="0.0" />
+  <elevationProp isActionAllowed="true" min="0.0" max="60.0" val="45.0" def="0.0" />
+  <customKind langCode="ger">
+    <description langCode="ger">Kommentator</description>
+    <description langCode="eng">Commentator</description>
+    <description langCode="ita">Commentatore</description>
+  </customKind>
 </audioElement>
 ...
 ```
@@ -1848,7 +1847,7 @@ The XML example above defines an audio element with id = 123 and indicates that:
 * the User can change the prominence level in the range from -20.0 dB to 12.0 dB
 * the currently set prominence value is -6.0 dB
 * the defined default value for prominence is 0.0 dB
-* the User can change the elevation position of this audio element by an elevation offset in the allowed range from 0° to 60°
+* the User can change the elevation position of this audio element by an elevation offset in the allowed range from 0° to 60°
 * the current elevation position is set to 45°
 * the defined default elevation position is 0°
 * the User is NOT allowed to mute/unmute this audio element
@@ -1876,7 +1875,7 @@ See ActionEvent of the corresponding audio element property:
 
 ### Definition
 
-This part of AudioSceneConfig XML message describes all parameters related to an audio element switch group: 
+This part of AudioSceneConfig XML message describes all parameters related to an audio element switch group:
 
 * audio element switch group availability
 * Audio element option list
@@ -1889,24 +1888,24 @@ Each audio element switch group contains the following information:
 
 ```xml
 <xs:complexType name="AudioElementSwitch">
-   <xs:sequence>
-      <xs:element name="prominenceLevelProp" type="ProminenceLevelProperty" minOccurs="0"/>
-      <xs:element name="mutingProp" type="MutingProperty" minOccurs="0"/>
-      <xs:element name="azimuthProp" type="AzimuthProperty" minOccurs="0"/>
-      <xs:element name="elevationProp" type="ElevationProperty" minOccurs="0"/>
-      <xs:element name="audioElements">
-         <xs:complexType>
-            <xs:sequence>
-               <xs:element name="audioElement" type="AudioElementSwitchItem" maxOccurs="unbounded"/>
-            </xs:sequence>
-         </xs:complexType>
-      </xs:element>
-      <xs:element name="kind" type="SwitchKindTable" minOccurs="0"/>
-      <xs:element name="customKind" type="CustomDescriptor" minOccurs="0"/>
-   </xs:sequence>
-   <xs:attribute name="id" type="xs:int" use="required"/>
-   <xs:attribute name="isAvailable" type="xs:boolean" use="required"/>
-   <xs:attribute name="isActionAllowed" type="xs:boolean" use="required"/>
+  <xs:sequence>
+    <xs:element name="prominenceLevelProp" type="ProminenceLevelProperty" minOccurs="0"/>
+    <xs:element name="mutingProp" type="MutingProperty" minOccurs="0"/>
+    <xs:element name="azimuthProp" type="AzimuthProperty" minOccurs="0"/>
+    <xs:element name="elevationProp" type="ElevationProperty" minOccurs="0"/>
+    <xs:element name="audioElements">
+      <xs:complexType>
+        <xs:sequence>
+          <xs:element name="audioElement" type="AudioElementSwitchItem" maxOccurs="unbounded"/>
+        </xs:sequence>
+      </xs:complexType>
+    </xs:element>
+    <xs:element name="kind" type="SwitchKindTable" minOccurs="0"/>
+    <xs:element name="customKind" type="CustomDescriptor" minOccurs="0"/>
+  </xs:sequence>
+  <xs:attribute name="id" type="xs:int" use="required"/>
+  <xs:attribute name="isAvailable" type="xs:boolean" use="required"/>
+  <xs:attribute name="isActionAllowed" type="xs:boolean" use="required"/>
 </xs:complexType>
 ```
 
@@ -2009,15 +2008,15 @@ Each audio element option in the audio element switch group contains the followi
 
 ```xml
 <xs:complexType name="AudioElementSwitchItem">
-   <xs:sequence>
-      <xs:element name="kind" type="AudioElementKind" minOccurs="0"/>
-      <xs:element name="customKind" type="CustomAudioElementKind" minOccurs="0"/>
-   </xs:sequence>
-   <xs:attribute name="id" type="xs:int" use="required"/>
-   <xs:attribute name="isActive" type="xs:boolean" use="required"/>
-   <xs:attribute name="isAvailable" type="xs:boolean" use="required"/>
-   <xs:attribute name="isSelectable" type="xs:boolean" default="true"/>
-   <xs:attribute name="isDefault" type="xs:boolean" use="required"/>
+  <xs:sequence>
+    <xs:element name="kind" type="AudioElementKind" minOccurs="0"/>
+    <xs:element name="customKind" type="CustomAudioElementKind" minOccurs="0"/>
+  </xs:sequence>
+  <xs:attribute name="id" type="xs:int" use="required"/>
+  <xs:attribute name="isActive" type="xs:boolean" use="required"/>
+  <xs:attribute name="isAvailable" type="xs:boolean" use="required"/>
+  <xs:attribute name="isSelectable" type="xs:boolean" default="true"/>
+  <xs:attribute name="isDefault" type="xs:boolean" use="required"/>
 </xs:complexType>
 ```
 
@@ -2086,7 +2085,7 @@ NOTE: If an audio element switch group item is not selectable, the MPEG-H UI ren
 
 ### @langCode attribute in AudioSceneConfig::AudioElementKind and AudioSceneConfig::CustomAudioElementKind
 
-The @langCode attribute of an audio element switch group or audio element switch group option will be used to describe the language of the associated audio content. This information can be used by the MPEG-H UI renderer to visualize the language of the associated audio content: e.g. drawing a country flag 
+The @langCode attribute of an audio element switch group or audio element switch group option will be used to describe the language of the associated audio content. This information can be used by the MPEG-H UI renderer to visualize the language of the associated audio content: e.g. drawing a country flag
 
 ### Example
 
@@ -2095,27 +2094,27 @@ XML example of an audio element switch group:
 ```xml
 ...
 <audioElementSwitch id="123" isAvailable="true" isActionAllowed="true">
-   <prominenceLevelProp isActionAllowed="true" min="-20.0" max="12.0" val="-6.0" def="0.0" />
-   <mutingProp isActionAllowed="false" val="false" def="false" />
-   <elevationProp isActionAllowed="true" min="0.0" max="60.0" val="45.0" def="0.0" />
-   <audioElements>
-      <audioElement id="20" isAvailable="true" isActive="true" isDefault="true" isSelectable="true">
-         <customKind langCode="ger">
-            <description langCode="ger">Deutsch</description>
-            <description langCode="eng">German</description>
-         </customKind>
-      </audioElement>
-      <audioElement id="21" isAvailable="true" isActive="false" isDefault="false" isSelectable="true">
-         <customKind langCode="spa">
-            <description langCode="ger">Spanisch</description>
-            <description langCode="eng">Spanish</description>
-         </customKind>
-       </audioElement>
-       <customKind>
-          <description langCode="ger">Kommentator</description>
-          <description langCode="eng">Commentator</description>
-       </customKind>
-   </audioElements>
+  <prominenceLevelProp isActionAllowed="true" min="-20.0" max="12.0" val="-6.0" def="0.0" />
+  <mutingProp isActionAllowed="false" val="false" def="false" />
+  <elevationProp isActionAllowed="true" min="0.0" max="60.0" val="45.0" def="0.0" />
+  <audioElements>
+    <audioElement id="20" isAvailable="true" isActive="true" isDefault="true" isSelectable="true">
+      <customKind langCode="ger">
+        <description langCode="ger">Deutsch</description>
+        <description langCode="eng">German</description>
+      </customKind>
+    </audioElement>
+    <audioElement id="21" isAvailable="true" isActive="false" isDefault="false" isSelectable="true">
+      <customKind langCode="spa">
+        <description langCode="ger">Spanisch</description>
+        <description langCode="eng">Spanish</description>
+      </customKind>
+    </audioElement>
+    <customKind>
+      <description langCode="ger">Kommentator</description>
+      <description langCode="eng">Commentator</description>
+    </customKind>
+  </audioElements>
 </audioElementSwitch>
 ...
 ```
@@ -2251,7 +2250,7 @@ The ActionEvent XML message for reset command contains:
 
 # Preferred audio language
 
-The MPEG-H UI manager provides a unique feature to automatically select a language from the available audio element dialogue options in the bitstream based on the user-preferred language selection. 
+The MPEG-H UI manager provides a unique feature to automatically select a language from the available audio element dialogue options in the bitstream based on the user-preferred language selection.
 
 The ActionEvent XML message for the preferred audio language selection contains:
 
@@ -2321,7 +2320,7 @@ It is recommended to provide the selection of the preferred language as a system
 
 Similar to the preferred audio language, the MPEG-H UI manager provides a unique feature to automatically select a preferred language of the labels to be inserted to AudioSceneConfig XML message. The system framework or MPEG-H UI renderer component can request to select a particular label language from all available multi-lingual representations of a label in the bitstream.
 
-> NOTE: The availability of the selected preferred label language depends on the metadata of the processed MPEG-H Audio bitstream.  
+> NOTE: The availability of the selected preferred label language depends on the metadata of the processed MPEG-H Audio bitstream.
 
 The ActionEvent content:
 
@@ -2384,7 +2383,7 @@ It is recommended to provide the selection of the preferred label language as a 
 
 # Device category selection
 
-Dependent on the category of the playback device and the expected available dynamic range of a typical listening situation, a target loudness value is set at the MPEG-H decoder. 
+Dependent on the category of the playback device and the expected available dynamic range of a typical listening situation, a target loudness value is set at the MPEG-H decoder.
 
 For different playback device categories the following target loudness values are typical:
 
@@ -2488,7 +2487,7 @@ The special target loudness value of -128 is used for falling back to the target
 
 # Selection of accessibility mode
 
-The accessibility feature of the MPEG-H UI manager allows for automatic selection of an accessibility mode if this is available in a bitstream. 
+The accessibility feature of the MPEG-H UI manager allows for automatic selection of an accessibility mode if this is available in a bitstream.
 
 The accessibility mode feature like a preferred audio language feature is a system preference and will be automatically applied after each config change or after a new accessibility mode is selected.
 
@@ -2715,7 +2714,7 @@ To set the DRC effect the ActionEvent shall contain following information:
 </div>
 
 > NOTE: With this ActionEvent the user or the system just requests to apply a desired DRC effect type. The actually applied DRC effect depends on the following condition:
-> 
+>
 > * The MPEG-H bitstream contains DRC metadata for the desired DRC effect type.
 
 In the case, where the MPEG-H bitstream doesn't contain DRC metadata for the desired DRC effect type, the MPEG-H UI manager applies a predefined fallback DRC selection strategy.
@@ -2723,14 +2722,14 @@ In the case, where the MPEG-H bitstream doesn't contain DRC metadata for the des
 To allow a visual feedback about existing DRC effect types in the current MPEG-H bitstream, the AudioSceneConfig XML message can contain information about the availability of specific DRC effect types:
 
 ```xml
-<xs:complexType name="DRCInfo">
-  <xs:sequence minOccurs="0" maxOccurs="16">
-    <xs:element name="drcSetEffectAvailable">
-      <xs:complexType>
-        <xs:attribute name="index" type="xs:unsignedInt" use="required"/>
-      </xs:complexType>
-    </xs:element>
-  </xs:sequence>
+<xs:complexType name="DRCInfo">
+  <xs:sequence minOccurs="0" maxOccurs="16">
+    <xs:element name="drcSetEffectAvailable">
+      <xs:complexType>
+        <xs:attribute name="index" type="xs:unsignedInt" use="required"/>
+      </xs:complexType>
+    </xs:element>
+  </xs:sequence>
 </xs:complexType>
 ```
 
@@ -2738,11 +2737,11 @@ Following XML example of DRC info shows that only NONE, NIGHT and DIALOG effects
 
 ```xml
 <AudioSceneConfig>
-  <DRCInfo>
-    <drcSetEffectAvailable index=0/>
-    <drcSetEffectAvailable index=1/>
-    <drcSetEffectAvailable index=5/>
-  </DRCInfo>
+  <DRCInfo>
+    <drcSetEffectAvailable index=0/>
+    <drcSetEffectAvailable index=1/>
+    <drcSetEffectAvailable index=5/>
+  </DRCInfo>
   ...
 </AudioSceneConfig>
 ```
@@ -2877,42 +2876,42 @@ The default value is false.
 AudioSceneConfig XML:
 
 ```xml
-<?xml version="1.0" encoding="utf-8"?>
-<AudioSceneConfig uuid="00100000-0000-0000-0000-000000000000" version="9.0" configChanged="false">
-  <DRCInfo>
-    <drcSetEffectAvailable index="0"/>
-    <drcSetEffectAvailable index="1"/>
-    <drcSetEffectAvailable index="2"/>
-    <drcSetEffectAvailable index="5"/>
-    <drcSetEffectAvailable index="6"/>
-  </DRCInfo>
-  <presets>
+<?xml version="1.0" encoding="utf-8"?>
+<AudioSceneConfig uuid="00100000-0000-0000-0000-000000000000" version="9.0" configChanged="false">
+  <DRCInfo>
+    <drcSetEffectAvailable index="0"/>
+    <drcSetEffectAvailable index="1"/>
+    <drcSetEffectAvailable index="2"/>
+    <drcSetEffectAvailable index="5"/>
+    <drcSetEffectAvailable index="6"/>
+  </DRCInfo>
+  <presets>
   </presets>
-  <audioElement id="0" isAvailable="true">
-    <customKind langCode="eng">
-      <description langCode="eng">Ambience</description>
-    </customKind>
-  </audioElement>
-  <audioElement id="100" isAvailable="true">
-    <prominenceLevelProp min="-20.0" max="12.0" def="0.0" val="0.0" isActionAllowed="true"/>
-    <mutingProp def="false" val="false" isActionAllowed="true"/>
-    <customKind langCode="eng">
-      <description langCode="eng">English</description>
-    </customKind>
-  </audioElement>
-  <audioElement id="101" isAvailable="true">
-    <prominenceLevelProp min="-40.0" max="30.0" def="0.0" val="0.0" isActionAllowed="true"/>
-    <mutingProp def="true" val="true" isActionAllowed="true"/>
-    <customKind langCode="spa">
-      <description langCode="eng">Spanish</description>
-    </customKind>
-  </audioElement>
-  <audioElement id="102" isAvailable="true">
-    <mutingProp def="true" val="true" isActionAllowed="true"/>
-    <customKind langCode="chi">
-      <description langCode="eng">Chinese</description>
-    </customKind>
-  </audioElement>
+  <audioElement id="0" isAvailable="true">
+    <customKind langCode="eng">
+      <description langCode="eng">Ambience</description>
+    </customKind>
+  </audioElement>
+  <audioElement id="100" isAvailable="true">
+    <prominenceLevelProp min="-20.0" max="12.0" def="0.0" val="0.0" isActionAllowed="true"/>
+    <mutingProp def="false" val="false" isActionAllowed="true"/>
+    <customKind langCode="eng">
+      <description langCode="eng">English</description>
+    </customKind>
+  </audioElement>
+  <audioElement id="101" isAvailable="true">
+    <prominenceLevelProp min="-40.0" max="30.0" def="0.0" val="0.0" isActionAllowed="true"/>
+    <mutingProp def="true" val="true" isActionAllowed="true"/>
+    <customKind langCode="spa">
+      <description langCode="eng">Spanish</description>
+    </customKind>
+  </audioElement>
+  <audioElement id="102" isAvailable="true">
+    <mutingProp def="true" val="true" isActionAllowed="true"/>
+    <customKind langCode="chi">
+      <description langCode="eng">Chinese</description>
+    </customKind>
+  </audioElement>
 </AudioSceneConfig>
 ```
 
@@ -2958,65 +2957,65 @@ MPEG-H UI renderer example:
 AudioSceneConfig XML:
 
 ```xml
-<?xml version="1.0" encoding="utf-8"?>
-<AudioSceneConfig uuid="12600000-0000-0000-0000-000000000000" version="9.0" configChanged="false">
-  <DRCInfo>
-    <drcSetEffectAvailable index="0"/>
-    <drcSetEffectAvailable index="1"/>
-    <drcSetEffectAvailable index="2"/>
-    <drcSetEffectAvailable index="5"/>
-    <drcSetEffectAvailable index="6"/>
-  </DRCInfo>
-  <presets>
-    <preset id="0" isActive="true" isDefault="true" isAvailable="true">
-      <customKind>
-        <description langCode="eng">TV </description>
-      </customKind>
-    </preset>
-    <preset id="10" isActive="false" isDefault="false" isAvailable="true">
-      <customKind>
-        <description langCode="eng">Dialog+</description>
-      </customKind>
-    </preset>
-    <preset id="1" isActive="false" isDefault="false" isAvailable="true">
-      <customKind>
-        <description langCode="eng">Live</description>
-      </customKind>
-    </preset>
-  </presets>
-  <audioElement id="0" isAvailable="true">
-    <customKind>
-      <description langCode="eng">Bed</description>
-    </customKind>
-  </audioElement>
-  <audioElement id="30" isAvailable="true">
-    <prominenceLevelProp min="-20.0" max="12.0" def="-20.0" val="-20.0" isActionAllowed="true"/>
-    <mutingProp def="false" val="false" isActionAllowed="false"/>
-    <customKind langCode="eng">
-      <description langCode="eng">PA</description>
-    </customKind>
-  </audioElement>
-  <audioElementSwitch id="0" isAvailable="true" isActionAllowed="true">
-    <prominenceLevelProp min="-20.0" max="12.0" def="0.0" val="0.0" isActionAllowed="true"/>
-    <mutingProp def="false" val="false" isActionAllowed="false"/>
-    <azimuthProp min="-90.0" max="90.0" def="45.0" val="45.0" isActionAllowed="true"/>
-    <elevationProp min="0.0" max="45.0" def="30.0" val="30.0" isActionAllowed="true"/>
-    <audioElements>
-      <audioElement id="100" isActive="true" isDefault="true" isAvailable="true" isSelectable="true">
-        <customKind langCode="eng">
-          <description langCode="eng">ENG</description>
-        </customKind>
-      </audioElement>
-      <audioElement id="101" isActive="false" isDefault="false" isAvailable="true" isSelectable="true">
-        <customKind langCode="ger">
-          <description langCode="eng">GER</description>
-        </customKind>
-      </audioElement>
-    </audioElements>
-    <customKind>
-      <description langCode="eng">Language</description>
-    </customKind>
-  </audioElementSwitch>
+<?xml version="1.0" encoding="utf-8"?>
+<AudioSceneConfig uuid="12600000-0000-0000-0000-000000000000" version="9.0" configChanged="false">
+  <DRCInfo>
+    <drcSetEffectAvailable index="0"/>
+    <drcSetEffectAvailable index="1"/>
+    <drcSetEffectAvailable index="2"/>
+    <drcSetEffectAvailable index="5"/>
+    <drcSetEffectAvailable index="6"/>
+  </DRCInfo>
+  <presets>
+    <preset id="0" isActive="true" isDefault="true" isAvailable="true">
+      <customKind>
+        <description langCode="eng">TV </description>
+      </customKind>
+    </preset>
+    <preset id="10" isActive="false" isDefault="false" isAvailable="true">
+      <customKind>
+        <description langCode="eng">Dialog+</description>
+      </customKind>
+    </preset>
+    <preset id="1" isActive="false" isDefault="false" isAvailable="true">
+      <customKind>
+        <description langCode="eng">Live</description>
+      </customKind>
+    </preset>
+  </presets>
+  <audioElement id="0" isAvailable="true">
+    <customKind>
+      <description langCode="eng">Bed</description>
+    </customKind>
+  </audioElement>
+  <audioElement id="30" isAvailable="true">
+    <prominenceLevelProp min="-20.0" max="12.0" def="-20.0" val="-20.0" isActionAllowed="true"/>
+    <mutingProp def="false" val="false" isActionAllowed="false"/>
+    <customKind langCode="eng">
+      <description langCode="eng">PA</description>
+    </customKind>
+  </audioElement>
+  <audioElementSwitch id="0" isAvailable="true" isActionAllowed="true">
+    <prominenceLevelProp min="-20.0" max="12.0" def="0.0" val="0.0" isActionAllowed="true"/>
+    <mutingProp def="false" val="false" isActionAllowed="false"/>
+    <azimuthProp min="-90.0" max="90.0" def="45.0" val="45.0" isActionAllowed="true"/>
+    <elevationProp min="0.0" max="45.0" def="30.0" val="30.0" isActionAllowed="true"/>
+    <audioElements>
+      <audioElement id="100" isActive="true" isDefault="true" isAvailable="true" isSelectable="true">
+        <customKind langCode="eng">
+          <description langCode="eng">ENG</description>
+        </customKind>
+      </audioElement>
+      <audioElement id="101" isActive="false" isDefault="false" isAvailable="true" isSelectable="true">
+        <customKind langCode="ger">
+          <description langCode="eng">GER</description>
+        </customKind>
+      </audioElement>
+    </audioElements>
+    <customKind>
+      <description langCode="eng">Language</description>
+    </customKind>
+  </audioElementSwitch>
 </AudioSceneConfig>
 ```
 
@@ -3025,7 +3024,7 @@ Example description:
 * All DRC effects are available
 * Available presets:
   * 1st preset with id="0"
-    * Has English label "TV" 
+    * Has English label "TV"
     * Is current active preset
     * Is defined as default preset
   * 2nd preset with id="10"
@@ -3075,63 +3074,63 @@ MPEG-H UI renderer example:
 AudioSceneConfig XML:
 
 ```xml
-<?xml version="1.0" encoding="utf-8"?>
-<AudioSceneConfig uuid="00500000-0000-0000-0000-000000000000" version="9.0" configChanged="false">
-  <DRCInfo>
-    <drcSetEffectAvailable index="0"/>
-    <drcSetEffectAvailable index="1"/>
-    <drcSetEffectAvailable index="2"/>
-    <drcSetEffectAvailable index="5"/>
-    <drcSetEffectAvailable index="6"/>
-  </DRCInfo>
-  <presets>
-    <preset id="28" isActive="false" isDefault="false" isAvailable="true">
-      <customKind>
-        <description langCode="eng">Default</description>
-      </customKind>
-    </preset>
-    <preset id="29" isActive="false" isDefault="false" isAvailable="true">
-      <customKind>
-        <description langCode="eng">English</description>
-      </customKind>
-    </preset>
-    <preset id="30" isActive="false" isDefault="false" isAvailable="true">
-      <customKind>
-        <description langCode="eng">Mixed</description>
-      </customKind>
-    </preset>
-  </presets>
-  <audioElement id="0" isAvailable="true">
-    <customKind langCode="eng">
-      <description langCode="eng">Ambience</description>
-    </customKind>
-  </audioElement>
-  <audioElement id="101" isAvailable="true">
-    <prominenceLevelProp min="-40.0" max="30.0" def="0.0" val="0.0" isActionAllowed="true"/>
-    <mutingProp def="true" val="true" isActionAllowed="true"/>
-    <customKind langCode="spa">
-      <description langCode="eng">Spanish</description>
-    </customKind>
-  </audioElement>
-  <audioElementSwitch id="0" isAvailable="true" isActionAllowed="true">
-    <prominenceLevelProp min="-20.0" max="12.0" def="0.0" val="0.0" isActionAllowed="true"/>
-    <mutingProp def="false" val="false" isActionAllowed="true"/>
-    <audioElements>
-      <audioElement id="100" isActive="true" isDefault="true" isAvailable="true" isSelectable="true">
-        <customKind langCode="eng">
-          <description langCode="eng">ENG</description>
-        </customKind>
-      </audioElement>
-      <audioElement id="102" isActive="false" isDefault="false" isAvailable="true" isSelectable="true">
-        <customKind langCode="chi">
-          <description langCode="eng">CHI</description>
-        </customKind>
-      </audioElement>
-    </audioElements>
-    <customKind>
-      <description langCode="eng">Language</description>
-    </customKind>
-  </audioElementSwitch>
+<?xml version="1.0" encoding="utf-8"?>
+<AudioSceneConfig uuid="00500000-0000-0000-0000-000000000000" version="9.0" configChanged="false">
+  <DRCInfo>
+    <drcSetEffectAvailable index="0"/>
+    <drcSetEffectAvailable index="1"/>
+    <drcSetEffectAvailable index="2"/>
+    <drcSetEffectAvailable index="5"/>
+    <drcSetEffectAvailable index="6"/>
+  </DRCInfo>
+  <presets>
+    <preset id="28" isActive="false" isDefault="false" isAvailable="true">
+      <customKind>
+        <description langCode="eng">Default</description>
+      </customKind>
+    </preset>
+    <preset id="29" isActive="false" isDefault="false" isAvailable="true">
+      <customKind>
+        <description langCode="eng">English</description>
+      </customKind>
+    </preset>
+    <preset id="30" isActive="false" isDefault="false" isAvailable="true">
+      <customKind>
+        <description langCode="eng">Mixed</description>
+      </customKind>
+    </preset>
+  </presets>
+  <audioElement id="0" isAvailable="true">
+    <customKind langCode="eng">
+      <description langCode="eng">Ambience</description>
+    </customKind>
+  </audioElement>
+  <audioElement id="101" isAvailable="true">
+    <prominenceLevelProp min="-40.0" max="30.0" def="0.0" val="0.0" isActionAllowed="true"/>
+    <mutingProp def="true" val="true" isActionAllowed="true"/>
+    <customKind langCode="spa">
+      <description langCode="eng">Spanish</description>
+    </customKind>
+  </audioElement>
+  <audioElementSwitch id="0" isAvailable="true" isActionAllowed="true">
+    <prominenceLevelProp min="-20.0" max="12.0" def="0.0" val="0.0" isActionAllowed="true"/>
+    <mutingProp def="false" val="false" isActionAllowed="true"/>
+    <audioElements>
+      <audioElement id="100" isActive="true" isDefault="true" isAvailable="true" isSelectable="true">
+        <customKind langCode="eng">
+          <description langCode="eng">ENG</description>
+        </customKind>
+      </audioElement>
+      <audioElement id="102" isActive="false" isDefault="false" isAvailable="true" isSelectable="true">
+        <customKind langCode="chi">
+          <description langCode="eng">CHI</description>
+        </customKind>
+      </audioElement>
+    </audioElements>
+    <customKind>
+      <description langCode="eng">Language</description>
+    </customKind>
+  </audioElementSwitch>
 </AudioSceneConfig>
 ```
 
@@ -3140,7 +3139,7 @@ Example description:
 * All DRC effects are available
 * Available presets:
   * 1st preset with id="28"
-    * Has English label "Default" 
+    * Has English label "Default"
     * Is current active preset
     * Is defined as default preset
   * 2nd preset with id="29"
@@ -3186,215 +3185,215 @@ MPEG-H UI renderer example:
 # Full UI manager XML schema
 
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <!-- IIS MPEG-UI manager XML interface V9.0 -->
-<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="unqualified">
-  <xs:element name="AudioSceneConfig">
-    <xs:annotation>
-      <xs:documentation>audio scene content description</xs:documentation>
-    </xs:annotation>
-    <xs:complexType>
-      <xs:sequence minOccurs="0" maxOccurs="1">
-        <xs:element name="DRCInfo" type="DRCInfo"/>
-        <xs:element name="presets">
-          <xs:complexType>
-            <xs:sequence>
-              <xs:element name="preset" type="Preset" minOccurs="0" maxOccurs="unbounded"/>
-            </xs:sequence>
-          </xs:complexType>
-        </xs:element>
-        <xs:choice minOccurs="0" maxOccurs="unbounded">
-          <xs:element name="audioElement" type="AudioElement"/>
-          <xs:element name="audioElementSwitch" type="AudioElementSwitch"/>
-        </xs:choice>
-      </xs:sequence>
-      <xs:attribute name="uuid" type="guid" use="required"/>
-      <xs:attribute name="version" use="required" fixed="9.0"/>
-      <xs:attribute name="configChanged" type="xs:boolean" use="required"/>
-    </xs:complexType>
-  </xs:element>
-  <xs:complexType name="DRCInfo">
-    <xs:sequence minOccurs="0" maxOccurs="16">
-      <xs:element name="drcSetEffectAvailable">
-        <xs:complexType>
-          <xs:attribute name="index" type="xs:unsignedInt" use="required"/>
-        </xs:complexType>
-      </xs:element>
-    </xs:sequence>
-  </xs:complexType>
-  <xs:complexType name="Preset">
-    <xs:sequence>
-      <xs:element name="kind" type="PresetTable" minOccurs="0"/>
-      <xs:element name="customKind" type="CustomDescriptor" minOccurs="0"/>
-    </xs:sequence>
-    <xs:attribute name="id" type="xs:int" use="required"/>
-    <xs:attribute name="isActive" type="xs:boolean" use="required"/>
-    <xs:attribute name="isAvailable" type="xs:boolean" use="required"/>
-    <xs:attribute name="isDefault" type="xs:boolean" use="required"/>
-  </xs:complexType>
-  <xs:complexType name="AudioElement">
-    <xs:sequence>
-      <xs:element name="prominenceLevelProp" type="ProminenceLevelProperty" minOccurs="0"/>
-      <xs:element name="mutingProp" type="MutingProperty" minOccurs="0"/>
-      <xs:element name="azimuthProp" type="AzimuthProperty" minOccurs="0"/>
-      <xs:element name="elevationProp" type="ElevationProperty" minOccurs="0"/>
-      <xs:element name="kind" type="AudioElementKind" minOccurs="0"/>
-      <xs:element name="customKind" type="CustomAudioElementKind" minOccurs="0"/>
-    </xs:sequence>
-    <xs:attribute name="id" type="xs:int" use="required"/>
-    <xs:attribute name="isAvailable" type="xs:boolean" use="required"/>
-  </xs:complexType>
-  <xs:complexType name="AudioElementSwitch">
-    <xs:sequence>
-      <xs:element name="prominenceLevelProp" type="ProminenceLevelProperty" minOccurs="0"/>
-      <xs:element name="mutingProp" type="MutingProperty" minOccurs="0"/>
-      <xs:element name="azimuthProp" type="AzimuthProperty" minOccurs="0"/>
-      <xs:element name="elevationProp" type="ElevationProperty" minOccurs="0"/>
-      <xs:element name="audioElements">
-        <xs:complexType>
-          <xs:sequence>
-            <xs:element name="audioElement" type="AudioElementSwitchItem" maxOccurs="unbounded"/>
-          </xs:sequence>
-        </xs:complexType>
-      </xs:element>
-      <xs:element name="kind" type="SwitchKindTable" minOccurs="0"/>
-      <xs:element name="customKind" type="CustomDescriptor" minOccurs="0"/>
-    </xs:sequence>
-    <xs:attribute name="id" type="xs:int" use="required"/>
-    <xs:attribute name="isAvailable" type="xs:boolean" use="required"/>
-    <xs:attribute name="isActionAllowed" type="xs:boolean" use="required"/>
-  </xs:complexType>
-  <xs:complexType name="AudioElementSwitchItem">
-    <xs:sequence>
-      <xs:element name="kind" type="AudioElementKind" minOccurs="0"/>
-      <xs:element name="customKind" type="CustomAudioElementKind" minOccurs="0"/>
-    </xs:sequence>
-    <xs:attribute name="id" type="xs:int" use="required"/>
-    <xs:attribute name="isActive" type="xs:boolean" use="required"/>
-    <xs:attribute name="isAvailable" type="xs:boolean" use="required"/>
-    <xs:attribute name="isSelectable" type="xs:boolean" default="true"/>
-    <xs:attribute name="isDefault" type="xs:boolean" use="required"/>
-  </xs:complexType>
-  <xs:complexType name="CustomAudioElementKind">
-    <xs:complexContent>
-      <xs:extension base="CustomDescriptor">
-        <xs:attribute name="langCode" type="ISO639-2_3-letter-code"/>
-      </xs:extension>
-    </xs:complexContent>
-  </xs:complexType>
-  <xs:complexType name="AudioElementKind">
-    <xs:complexContent>
-      <xs:extension base="ContentKindTable">
-        <xs:attribute name="langCode" type="ISO639-2_3-letter-code"/>
-      </xs:extension>
-    </xs:complexContent>
-  </xs:complexType>
-  <xs:complexType name="CustomDescriptor">
-    <xs:sequence>
-      <xs:element name="description" type="LocalizedString" maxOccurs="unbounded"/>
-    </xs:sequence>
-  </xs:complexType>
-  <xs:simpleType name="ISO639-2_3-letter-code">
-    <xs:restriction base="xs:string">
-      <xs:pattern value="\[a-z\]\[a-z\]\[a-z\]"/>
-    </xs:restriction>
-  </xs:simpleType>
-  <xs:complexType name="LocalizedString">
-    <xs:simpleContent>
-      <xs:extension base="xs:string">
-        <xs:attribute name="langCode" type="ISO639-2_3-letter-code" use="required"/>
-      </xs:extension>
-    </xs:simpleContent>
-  </xs:complexType>
-  <xs:complexType name="PropertyCommon">
-    <xs:attribute name="isActionAllowed" type="xs:boolean" use="required"/>
-  </xs:complexType>
-  <xs:complexType name="ProminenceLevelProperty">
-    <xs:complexContent>
-      <xs:extension base="PropertyCommon">
-        <xs:attribute name="min" type="xs:decimal" use="required"/>
-        <xs:attribute name="max" type="xs:decimal" use="required"/>
-        <xs:attribute name="val" type="xs:decimal" use="required"/>
-        <xs:attribute name="def" type="xs:decimal" use="required"/>
-      </xs:extension>
-    </xs:complexContent>
-  </xs:complexType>
-  <xs:complexType name="MutingProperty">
-    <xs:complexContent>
-      <xs:extension base="PropertyCommon">
-        <xs:attribute name="val" type="xs:boolean" use="required"/>
-        <xs:attribute name="def" type="xs:boolean" use="required"/>
-      </xs:extension>
-    </xs:complexContent>
-  </xs:complexType>
-  <xs:complexType name="ElevationProperty">
-    <xs:complexContent>
-      <xs:extension base="PropertyCommon">
-        <xs:attribute name="min" type="xs:decimal" use="required"/>
-        <xs:attribute name="max" type="xs:decimal" use="required"/>
-        <xs:attribute name="val" type="xs:decimal" use="required"/>
-        <xs:attribute name="def" type="xs:decimal" use="required"/>
-      </xs:extension>
-    </xs:complexContent>
-  </xs:complexType>
-  <xs:complexType name="AzimuthProperty">
-    <xs:complexContent>
-      <xs:extension base="PropertyCommon">
-        <xs:attribute name="min" type="xs:decimal" use="required"/>
-        <xs:attribute name="max" type="xs:decimal" use="required"/>
-        <xs:attribute name="val" type="xs:decimal" use="required"/>
-        <xs:attribute name="def" type="xs:decimal" use="required"/>
-      </xs:extension>
-    </xs:complexContent>
-  </xs:complexType>
-  <xs:complexType name="AbstractTable">
-    <xs:attribute name="code" use="required">
-      <xs:simpleType>
-        <xs:restriction base="xs:unsignedByte">
-          <xs:minInclusive value="0"/>
-          <xs:maxInclusive value="255"/>
-        </xs:restriction>
-      </xs:simpleType>
-    </xs:attribute>
-    <xs:attribute name="alias" type="xs:string"/>
-  </xs:complexType>
-  <xs:complexType name="PresetTable">
-    <xs:complexContent>
-      <xs:extension base="AbstractTable">
-        <xs:attribute name="table" type="xs:string" use="required" fixed="PresetTable"/>
-      </xs:extension>
-    </xs:complexContent>
-  </xs:complexType>
-  <xs:complexType name="ContentKindTable">
-    <xs:complexContent>
-      <xs:extension base="AbstractTable">
-        <xs:attribute name="table" type="xs:string" use="required" fixed="ContentKindTable"/>
-      </xs:extension>
-    </xs:complexContent>
-  </xs:complexType>
-  <xs:complexType name="SwitchKindTable">
-    <xs:complexContent>
-      <xs:extension base="AbstractTable">
-        <xs:attribute name="table" type="xs:string" use="required" fixed="SwitchKindTable"/>
-      </xs:extension>
-    </xs:complexContent>
-  </xs:complexType>
-  <xs:element name="ActionEvent">
-    <xs:complexType>
-      <xs:attribute name="uuid" type="guid" use="required"/>
-      <xs:attribute name="version" use="required" fixed="9.0"/>
-      <xs:attribute name="actionType" type="xs:int" use="required"/>
-      <xs:attribute name="paramInt" type="xs:int"/>
-      <xs:attribute name="paramFloat" type="xs:decimal"/>
-      <xs:attribute name="paramText" type="xs:string"/>
-      <xs:attribute name="paramBool" type="xs:boolean"/>
-    </xs:complexType>
-  </xs:element>
-  <xs:simpleType name="guid">
-    <xs:restriction base="xs:string">
-      <xs:pattern value="(\[0-9a-fA-F\])\{8\}-(\[0-9a-fA-F\])\{4\}-(\[0-9a-fA-F\])\{4\}-(\[0-9a-fA-F\])\{4\}-(\[0-9a-fA-F\])\{12\}"/>
-    </xs:restriction>
-  </xs:simpleType>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="unqualified">
+  <xs:element name="AudioSceneConfig">
+    <xs:annotation>
+      <xs:documentation>audio scene content description</xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence minOccurs="0" maxOccurs="1">
+        <xs:element name="DRCInfo" type="DRCInfo"/>
+        <xs:element name="presets">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="preset" type="Preset" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:choice minOccurs="0" maxOccurs="unbounded">
+          <xs:element name="audioElement" type="AudioElement"/>
+          <xs:element name="audioElementSwitch" type="AudioElementSwitch"/>
+        </xs:choice>
+      </xs:sequence>
+      <xs:attribute name="uuid" type="guid" use="required"/>
+      <xs:attribute name="version" use="required" fixed="9.0"/>
+      <xs:attribute name="configChanged" type="xs:boolean" use="required"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="DRCInfo">
+    <xs:sequence minOccurs="0" maxOccurs="16">
+      <xs:element name="drcSetEffectAvailable">
+        <xs:complexType>
+          <xs:attribute name="index" type="xs:unsignedInt" use="required"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="Preset">
+    <xs:sequence>
+      <xs:element name="kind" type="PresetTable" minOccurs="0"/>
+      <xs:element name="customKind" type="CustomDescriptor" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:int" use="required"/>
+    <xs:attribute name="isActive" type="xs:boolean" use="required"/>
+    <xs:attribute name="isAvailable" type="xs:boolean" use="required"/>
+    <xs:attribute name="isDefault" type="xs:boolean" use="required"/>
+  </xs:complexType>
+  <xs:complexType name="AudioElement">
+    <xs:sequence>
+      <xs:element name="prominenceLevelProp" type="ProminenceLevelProperty" minOccurs="0"/>
+      <xs:element name="mutingProp" type="MutingProperty" minOccurs="0"/>
+      <xs:element name="azimuthProp" type="AzimuthProperty" minOccurs="0"/>
+      <xs:element name="elevationProp" type="ElevationProperty" minOccurs="0"/>
+      <xs:element name="kind" type="AudioElementKind" minOccurs="0"/>
+      <xs:element name="customKind" type="CustomAudioElementKind" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:int" use="required"/>
+    <xs:attribute name="isAvailable" type="xs:boolean" use="required"/>
+  </xs:complexType>
+  <xs:complexType name="AudioElementSwitch">
+    <xs:sequence>
+      <xs:element name="prominenceLevelProp" type="ProminenceLevelProperty" minOccurs="0"/>
+      <xs:element name="mutingProp" type="MutingProperty" minOccurs="0"/>
+      <xs:element name="azimuthProp" type="AzimuthProperty" minOccurs="0"/>
+      <xs:element name="elevationProp" type="ElevationProperty" minOccurs="0"/>
+      <xs:element name="audioElements">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="audioElement" type="AudioElementSwitchItem" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="kind" type="SwitchKindTable" minOccurs="0"/>
+      <xs:element name="customKind" type="CustomDescriptor" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:int" use="required"/>
+    <xs:attribute name="isAvailable" type="xs:boolean" use="required"/>
+    <xs:attribute name="isActionAllowed" type="xs:boolean" use="required"/>
+  </xs:complexType>
+  <xs:complexType name="AudioElementSwitchItem">
+    <xs:sequence>
+      <xs:element name="kind" type="AudioElementKind" minOccurs="0"/>
+      <xs:element name="customKind" type="CustomAudioElementKind" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:int" use="required"/>
+    <xs:attribute name="isActive" type="xs:boolean" use="required"/>
+    <xs:attribute name="isAvailable" type="xs:boolean" use="required"/>
+    <xs:attribute name="isSelectable" type="xs:boolean" default="true"/>
+    <xs:attribute name="isDefault" type="xs:boolean" use="required"/>
+  </xs:complexType>
+  <xs:complexType name="CustomAudioElementKind">
+    <xs:complexContent>
+      <xs:extension base="CustomDescriptor">
+        <xs:attribute name="langCode" type="ISO639-2_3-letter-code"/>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="AudioElementKind">
+    <xs:complexContent>
+      <xs:extension base="ContentKindTable">
+        <xs:attribute name="langCode" type="ISO639-2_3-letter-code"/>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="CustomDescriptor">
+    <xs:sequence>
+      <xs:element name="description" type="LocalizedString" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:simpleType name="ISO639-2_3-letter-code">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="\[a-z\]\[a-z\]\[a-z\]"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="LocalizedString">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="langCode" type="ISO639-2_3-letter-code" use="required"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="PropertyCommon">
+    <xs:attribute name="isActionAllowed" type="xs:boolean" use="required"/>
+  </xs:complexType>
+  <xs:complexType name="ProminenceLevelProperty">
+    <xs:complexContent>
+      <xs:extension base="PropertyCommon">
+        <xs:attribute name="min" type="xs:decimal" use="required"/>
+        <xs:attribute name="max" type="xs:decimal" use="required"/>
+        <xs:attribute name="val" type="xs:decimal" use="required"/>
+        <xs:attribute name="def" type="xs:decimal" use="required"/>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="MutingProperty">
+    <xs:complexContent>
+      <xs:extension base="PropertyCommon">
+        <xs:attribute name="val" type="xs:boolean" use="required"/>
+        <xs:attribute name="def" type="xs:boolean" use="required"/>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="ElevationProperty">
+    <xs:complexContent>
+      <xs:extension base="PropertyCommon">
+        <xs:attribute name="min" type="xs:decimal" use="required"/>
+        <xs:attribute name="max" type="xs:decimal" use="required"/>
+        <xs:attribute name="val" type="xs:decimal" use="required"/>
+        <xs:attribute name="def" type="xs:decimal" use="required"/>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="AzimuthProperty">
+    <xs:complexContent>
+      <xs:extension base="PropertyCommon">
+        <xs:attribute name="min" type="xs:decimal" use="required"/>
+        <xs:attribute name="max" type="xs:decimal" use="required"/>
+        <xs:attribute name="val" type="xs:decimal" use="required"/>
+        <xs:attribute name="def" type="xs:decimal" use="required"/>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="AbstractTable">
+    <xs:attribute name="code" use="required">
+      <xs:simpleType>
+        <xs:restriction base="xs:unsignedByte">
+          <xs:minInclusive value="0"/>
+          <xs:maxInclusive value="255"/>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
+    <xs:attribute name="alias" type="xs:string"/>
+  </xs:complexType>
+  <xs:complexType name="PresetTable">
+    <xs:complexContent>
+      <xs:extension base="AbstractTable">
+        <xs:attribute name="table" type="xs:string" use="required" fixed="PresetTable"/>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="ContentKindTable">
+    <xs:complexContent>
+      <xs:extension base="AbstractTable">
+        <xs:attribute name="table" type="xs:string" use="required" fixed="ContentKindTable"/>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="SwitchKindTable">
+    <xs:complexContent>
+      <xs:extension base="AbstractTable">
+        <xs:attribute name="table" type="xs:string" use="required" fixed="SwitchKindTable"/>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="ActionEvent">
+    <xs:complexType>
+      <xs:attribute name="uuid" type="guid" use="required"/>
+      <xs:attribute name="version" use="required" fixed="9.0"/>
+      <xs:attribute name="actionType" type="xs:int" use="required"/>
+      <xs:attribute name="paramInt" type="xs:int"/>
+      <xs:attribute name="paramFloat" type="xs:decimal"/>
+      <xs:attribute name="paramText" type="xs:string"/>
+      <xs:attribute name="paramBool" type="xs:boolean"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:simpleType name="guid">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="(\[0-9a-fA-F\])\{8\}-(\[0-9a-fA-F\])\{4\}-(\[0-9a-fA-F\])\{4\}-(\[0-9a-fA-F\])\{4\}-(\[0-9a-fA-F\])\{12\}"/>
+    </xs:restriction>
+  </xs:simpleType>
 </xs:schema>
 ```
 

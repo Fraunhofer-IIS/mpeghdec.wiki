@@ -1,5 +1,5 @@
 # About
-The **[mpeghdec][]** repository provides a command-line program as an example for MPEG-H decoding implementation. 
+The **[mpeghdec][]** repository provides a command-line program as an example for MPEG-H decoding implementation.
 
 The example program:
 - takes an MP4 file, containing an MPEG-H audio track, as input and extracts the MPEG-H Audio frames from MP4 file format (using the **[mmtisobmff][]** project).
@@ -44,7 +44,7 @@ Options are:
   <dd>&lt;level&gt; : DRC target loudness (<a href="MPEG-H-decoder-parameters#target-reference-level">reference level</a>) in steps of -0.25 LU using values [40..127].</dd>
 
   <dt><strong>-dse &lt;effect type&gt;</strong></dt>
-  <dd>&lt;effect type&gt; : MPEG-D DRC <a href="MPEG-H-decoder-parameters#drc-effect-type">effect type</a> request, e.g.: 0 = None (default), 6 = General.</dd>
+  <dd>&lt;effect type&gt; : MPEG-D DRC <a href="MPEG-H-decoder-parameters#drc-effect-type">effect type</a> request, e.g.: 0 = None (default), 6 = General.</dd>
 
   <dt><strong>-db &lt;scale factor&gt;</strong></dt>
   <dd>&lt;scale factor&gt; : DRC <a href="MPEG-H-decoder-parameters#drc-boost-factor">boost scale factor</a>, where 0 is no boost and 127 is max boost.</dd>
@@ -65,7 +65,7 @@ Options are:
   <dt><strong>-sf &lt;sample number&gt;</strong></dt>
   <dd>&lt;sample number&gt; : seek in the bitstream from the provided sample number to the ISOBMFF/MP4  sample number provided with '-st'.</dd>
   <dd>   NOTE: '-st' must be set!</ddd>
-  
+
   <dt><strong>-st &lt;sample number&gt;</strong></dt>
   <dd>&lt;sample number&gt; : seek in the bitstream from the ISOBMFF/MP4 sample number provided with '-sf' to the provided ISOBMFF/MP4 sample number.</dd>
   <dd>   NOTE: '-sf' must be set!</ddd>
@@ -91,7 +91,7 @@ Options are:
 To test MPEG-H decoding with the provided command-line program example or with your own implementation please use test material from the [test content repository][testcontent].
 
 Additionally you can:
-- visit [www.mpegh.com][mpegh] to get further test material and information about [Fraunhofer MPEG-H trademark program][trademark] .
+- visit [www.mpegh.com][mpegh] to get further test material and information about [Fraunhofer MPEG-H trademark program][trademark].
 - create your own test content using the [MPEG-H Authoring Suite][mas].
 
 Example to test MPEG-H decoding for files provided in [test content repository][testcontent]:

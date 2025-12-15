@@ -1,2 +1,2 @@
-- [MPEG-H decoder](MPEG-H-decoder-example)
-- [MPEG-H UI manager](MPEG-H-UI-manager-example)
+- [MPEG-H decoder](MPEG–H-decoder-example)
+- [MPEG-H UI manager](MPEG–H-UI-manager-example)
