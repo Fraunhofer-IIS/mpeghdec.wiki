@@ -569,6 +569,7 @@ The structure of the _description_ XML element is defined as followed:
   <xs:simpleContent>
     <xs:extension base="xs:string">
       <xs:attribute name="langCode" type="ISO639-2_3-letter-code" use="required"/>
+      <xs:attribute name="isPreferred" type="xs:boolean"/>
     </xs:extension>
   </xs:simpleContent>
 </xs:complexType>
@@ -576,13 +577,13 @@ The structure of the _description_ XML element is defined as followed:
 
 Each preset element, audio element or audio element switch group can contain multi-lingual definitions for a custom label. The @langCode attribute of the "description" XML element defines the corresponding 3-letter language code ([iso639-2][]).
 
-The MPEG-H UI manager allows the selection of a preferred language for the labels (see ["Preferred audio language"](#preferred-audio-language)).
+The MPEG-H UI manager allows the selection of a preferred language for the labels (see ["Preferred label language"](#preferred-label-language)). The optional @isPreferred attribute of the "description" XML element indicates that the description label is associated with the user-selected preferred language.
 
 XML example:
 
 ```xml
 ...
-<description langCode="eng">Stadium</description>
+<description langCode="eng" isPreferred="true">Stadium</description>
 <description langCode="spa">Estadio</description>
 <description langCode="ger">Stadion</description>
 ...
@@ -4031,6 +4032,7 @@ MPEG-H Browser UI basic theme example:
     <xs:simpleContent>
       <xs:extension base="xs:string">
         <xs:attribute name="langCode" type="ISO639-2_3-letter-code" use="required"/>
+        <xs:attribute name="isPreferred" type="xs:boolean"/>
       </xs:extension>
     </xs:simpleContent>
   </xs:complexType>

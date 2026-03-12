@@ -2873,111 +2873,109 @@ The default value is false.
 
 ## Example 1
 
-AudioSceneConfig XML:
+<details>
+<summary>Example 1 AudioSceneConfig XML</summary>
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <AudioSceneConfig uuid="00100000-0000-0000-0000-000000000000" version="9.0" configChanged="false">
   <DRCInfo>
-    <drcSetEffectAvailable index="0"/>
-    <drcSetEffectAvailable index="1"/>
-    <drcSetEffectAvailable index="2"/>
-    <drcSetEffectAvailable index="5"/>
-    <drcSetEffectAvailable index="6"/>
+    <drcSetEffectAvailable index="0" />
+    <drcSetEffectAvailable index="1" />
+    <drcSetEffectAvailable index="2" />
+    <drcSetEffectAvailable index="5" />
+    <drcSetEffectAvailable index="6" />
   </DRCInfo>
   <presets>
+    <preset id="0" isActive="true" isDefault="true" isAvailable="true">
+      <customKind>
+        <description langCode="eng">Default</description>
+      </customKind>
+    </preset>
   </presets>
   <audioElement id="0" isAvailable="true">
+    <kind table="ContentKindTable" code="4" />
     <customKind langCode="eng">
       <description langCode="eng">Ambience</description>
     </customKind>
   </audioElement>
   <audioElement id="100" isAvailable="true">
-    <prominenceLevelProp min="-20.0" max="12.0" def="0.0" val="0.0" isActionAllowed="true"/>
-    <mutingProp def="false" val="false" isActionAllowed="true"/>
+    <prominenceLevelProp min="-20.0" max="12.0" def="0.0" val="0.0" isActionAllowed="true" />
+    <kind table="ContentKindTable" code="2" />
     <customKind langCode="eng">
-      <description langCode="eng">English</description>
-    </customKind>
-  </audioElement>
-  <audioElement id="101" isAvailable="true">
-    <prominenceLevelProp min="-40.0" max="30.0" def="0.0" val="0.0" isActionAllowed="true"/>
-    <mutingProp def="true" val="true" isActionAllowed="true"/>
-    <customKind langCode="spa">
-      <description langCode="eng">Spanish</description>
-    </customKind>
-  </audioElement>
-  <audioElement id="102" isAvailable="true">
-    <mutingProp def="true" val="true" isActionAllowed="true"/>
-    <customKind langCode="chi">
-      <description langCode="eng">Chinese</description>
+      <description langCode="eng">Dialogue</description>
     </customKind>
   </audioElement>
 </AudioSceneConfig>
 ```
+</details>
 
-Example description:
+<details>
+<summary>Example 1 description</summary>
 
-* All DRC effects are available
-* Audio element with id="0"
-  * Audio content is in English language
-  * Has English label "Ambience"
-  * Muting is not allowed
-  * Prominence level change is not allowed
-  * Positioning is not allowed
-* Audio element with id="100":
-  * Audio content is in English language
-  * Has English label "English"
-  * Allowed prominence level change in range from -20.0 dB to 12.0 dB
-  * Current prominence level value is set to 0.0 dB
-  * Muting is allowed
-  * Not muted
-  * Positioning is not allowed
-* Audio element with id="101":
-  * Audio content is in Spanish language
-  * Has English label "Spanish"
-  * Allowed prominence level change in range from -40.0 dB to 30.0 dB
-  * Current prominence level value is set to 0.0 dB
-  * Muting is allowed
-  * Muted
-  * Positioning is not allowed
-* Audio element with id="102":
-  * Audio content is in Chinese language
-  * Has English label "Chinese"
-  * Prominence level change is not allowed
-  * Muting is allowed
-  * Muted
-  * Positioning is not allowed
+* DRC effects 0, 1, 2, 5 and 6 are available
+* One available preset with id 0:
+  * Has no associated PresetKind
+  * Has English label "Default"
+  * Is currently active preset
+  * Is defined as default preset
+* The currently active preset (0) consists of:
+  * Audio element with id 0:
+    * Audio content is of ContentKind 4 (= "effect")
+    * Audio content is in English language
+    * Has English label "Ambience"
+    * No user interactivity is allowed
+  * Audio element with id 100:
+    * Audio content is of ContentKind 2 (= "dialogue")
+    * Audio content is in English language
+    * Has English label "Dialogue"
+    * Allowed prominence level in range from -20.0 dB to 12.0 dB, default: 0.0 dB
+    * Current prominence level value is set to 0.0 dB
+    * Muting is not allowed
+    * Positioning is not allowed
+    
+</details>
 
-MPEG-H UI renderer example:
+MPEG-H Browser UI basic theme example:
 
 <img src="img_ui_xml_ui_example1.png" width="50%">
 
 ## Example 2
 
-AudioSceneConfig XML:
+<details>
+<summary>Example 2 AudioSceneConfig XML</summary>
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <AudioSceneConfig uuid="12600000-0000-0000-0000-000000000000" version="9.0" configChanged="false">
   <DRCInfo>
-    <drcSetEffectAvailable index="0"/>
-    <drcSetEffectAvailable index="1"/>
-    <drcSetEffectAvailable index="2"/>
-    <drcSetEffectAvailable index="5"/>
-    <drcSetEffectAvailable index="6"/>
+    <drcSetEffectAvailable index="0" />
+    <drcSetEffectAvailable index="1" />
+    <drcSetEffectAvailable index="2" />
+    <drcSetEffectAvailable index="3" />
+    <drcSetEffectAvailable index="4" />
+    <drcSetEffectAvailable index="5" />
+    <drcSetEffectAvailable index="6" />
   </DRCInfo>
   <presets>
     <preset id="0" isActive="true" isDefault="true" isAvailable="true">
       <customKind>
-        <description langCode="eng">TV </description>
-      </customKind>
-    </preset>
-    <preset id="10" isActive="false" isDefault="false" isAvailable="true">
-      <customKind>
-        <description langCode="eng">Dialog+</description>
+        <description langCode="eng">TV</description>
       </customKind>
     </preset>
     <preset id="1" isActive="false" isDefault="false" isAvailable="true">
+      <kind table="PresetTable" code="5" />
+      <customKind>
+        <description langCode="eng">Dialog Boost</description>
+      </customKind>
+    </preset>
+    <preset id="2" isActive="false" isDefault="false" isAvailable="true">
+      <kind table="PresetTable" code="7" />
+      <customKind>
+        <description langCode="eng">Audio Description</description>
+      </customKind>
+    </preset>
+    <preset id="3" isActive="false" isDefault="false" isAvailable="true">
       <customKind>
         <description langCode="eng">Live</description>
       </customKind>
@@ -2989,198 +2987,427 @@ AudioSceneConfig XML:
     </customKind>
   </audioElement>
   <audioElement id="30" isAvailable="true">
-    <prominenceLevelProp min="-20.0" max="12.0" def="-20.0" val="-20.0" isActionAllowed="true"/>
-    <mutingProp def="false" val="false" isActionAllowed="false"/>
+    <prominenceLevelProp min="-20.0" max="12.0" def="-20.0" val="-20.0" isActionAllowed="true" />
     <customKind langCode="eng">
       <description langCode="eng">PA</description>
     </customKind>
   </audioElement>
-  <audioElementSwitch id="0" isAvailable="true" isActionAllowed="true">
-    <prominenceLevelProp min="-20.0" max="12.0" def="0.0" val="0.0" isActionAllowed="true"/>
-    <mutingProp def="false" val="false" isActionAllowed="false"/>
-    <azimuthProp min="-90.0" max="90.0" def="45.0" val="45.0" isActionAllowed="true"/>
-    <elevationProp min="0.0" max="45.0" def="30.0" val="30.0" isActionAllowed="true"/>
+  <audioElementSwitch id="10" isAvailable="true" isActionAllowed="true">
+    <prominenceLevelProp min="-20.0" max="12.0" def="0.0" val="0.0" isActionAllowed="true" />
+    <azimuthProp min="-90.0" max="90.0" def="0.0" val="0.0" isActionAllowed="true" />
+    <elevationProp min="0.0" max="45.0" def="0.0" val="0.0" isActionAllowed="true" />
     <audioElements>
-      <audioElement id="100" isActive="true" isDefault="true" isAvailable="true" isSelectable="true">
+      <audioElement id="100" isActive="true" isDefault="true" isAvailable="true"
+        isSelectable="true">
+        <kind table="ContentKindTable" code="7" />
         <customKind langCode="eng">
-          <description langCode="eng">ENG</description>
+          <description langCode="eng">Voiceover English</description>
+          <description langCode="ger">Voiceover Englisch</description>
         </customKind>
       </audioElement>
-      <audioElement id="101" isActive="false" isDefault="false" isAvailable="true" isSelectable="true">
+      <audioElement id="101" isActive="false" isDefault="false" isAvailable="true"
+        isSelectable="true">
+        <kind table="ContentKindTable" code="7" />
+        <customKind langCode="chi">
+          <description langCode="eng">Voiceover Chinese</description>
+          <description langCode="ger">Voiceover Chinesisch</description>
+        </customKind>
+      </audioElement>
+      <audioElement id="102" isActive="false" isDefault="false" isAvailable="true"
+        isSelectable="true">
+        <kind table="ContentKindTable" code="7" />
+        <customKind langCode="hin">
+          <description langCode="eng">Voiceover Hindi</description>
+          <description langCode="ger">Voiceover Hindi</description>
+        </customKind>
+      </audioElement>
+      <audioElement id="103" isActive="false" isDefault="false" isAvailable="true"
+        isSelectable="true">
+        <kind table="ContentKindTable" code="7" />
+        <customKind langCode="spa">
+          <description langCode="eng">Voiceover Spanish</description>
+          <description langCode="ger">Voiceover Spanisch</description>
+        </customKind>
+      </audioElement>
+      <audioElement id="104" isActive="false" isDefault="false" isAvailable="true"
+        isSelectable="true">
+        <kind table="ContentKindTable" code="7" />
+        <customKind langCode="por">
+          <description langCode="eng">Voiceover Portuguese</description>
+          <description langCode="ger">Voiceover Portugiesisch</description>
+        </customKind>
+      </audioElement>
+      <audioElement id="105" isActive="false" isDefault="false" isAvailable="true"
+        isSelectable="true">
+        <kind table="ContentKindTable" code="7" />
         <customKind langCode="ger">
-          <description langCode="eng">GER</description>
+          <description langCode="eng">Voiceover German</description>
+          <description langCode="ger">Voiceover Deutsch</description>
+        </customKind>
+      </audioElement>
+      <audioElement id="106" isActive="false" isDefault="false" isAvailable="true"
+        isSelectable="true">
+        <kind table="ContentKindTable" code="7" />
+        <customKind langCode="ara">
+          <description langCode="eng">Voiceover Arabic</description>
+          <description langCode="ger">Voiceover Arabisch</description>
         </customKind>
       </audioElement>
     </audioElements>
     <customKind>
-      <description langCode="eng">Language</description>
+      <description langCode="eng">Voiceover</description>
     </customKind>
   </audioElementSwitch>
 </AudioSceneConfig>
 ```
-
-Example description:
+</details>
+<details>
+<summary>Example 2 description</summary>
 
 * All DRC effects are available
-* Available presets:
-  * 1st preset with id="0"
+* Four available presets:
+  * Preset with id 0:
+    * Has no associated PresetKind
     * Has English label "TV"
-    * Is current active preset
+    * Is currently active preset
     * Is defined as default preset
-  * 2nd preset with id="10"
-    * Has English label "Dialog+"
-  * 3rd preset with id="1"
+  * Preset with id 1:
+    * Is of PresetKind 5 (= "hearing impaired (light)")
+    * Has English label "Dialog Boost"
+  * Preset with id 2:
+    * Is of PresetKind 7 (= "visually impaired / audio description")
+    * Has English label "Audio Description"
+  * Preset with id 3:
+    * Has no associated PresetKind
     * Has English label "Live"
-* Audio element with id="0"
-  * Has English label "Bed"
-  * Muting is not allowed
-  * Prominence level change is not allowed
-  * Positioning is not allowed
-* Audio element with id="30":
-  * Has English label "PA"
-  * Allowed prominence level change in range from -20.0 dB to 12.0 dB
-  * Current prominence level value is set to -20.0 dB
-  * Muting is not allowed
-  * Not muted
-  * Positioning is not allowed
-  * Audio content is in English language
-* Audio element switch group with id="0"
-  * Group label in English is "Language"
-  * Available options:
-    * Audio element item with id="100"
-      * is current active option
-      * can be selected
-      * is defined as default
-      * Has English label "ENG"
-      * Audio content is in English language
-    * Audio element item with id="101"
-      * can be selected
-      * Has English label "GER"
-      * Audio content is in German language
-  * Muting is not allowed
-  * Not muted
-  * Allowed elevation change in range from 0° to 45°
-  * Current elevation value is set to 30°
-  * Allowed azimuth change in range from -90° to 90°
-  * Current azimuth value is set to 45°
-  * Prominence level change is not allowed
+* The currently active preset (0) consists of:
+  * Audio element with id 0:
+    * Has no associated ContentKind
+    * Has English label "Bed"
+    * No user interactivity is allowed
+  * Audio element with id 30:
+    * Has no associated ContentKind
+    * Has English label "PA"
+    * Audio content is in English language
+    * Allowed prominence level in range from -20.0 dB to 12.0 dB, default: -20.0 dB
+    * Current prominence level value is set to -20.0 dB
+    * Muting is not allowed
+    * Positioning is not allowed
+  * Audio element switch group with id 10:
+    * Group label in English is "Voiceover"
+    * Allowed prominence level in range from -20.0 dB to 12.0 dB, default: 0.0 dB
+    * Current prominence level value is set to 0.0 dB
+    * Muting is not allowed
+    * Allowed azimuth offset in range from -90° to 90°, default: 0°
+    * Current azimuth offset value is set to 0°
+    * Allowed elevation offset in range from 0° to 45°, default: 0°
+    * Current elevation offset value is set to 0°
+    * Available options:
+      * Audio element with id 100:
+        * Audio content is of ContentKind 7 (= "voiceover")
+        * is currently active option
+        * is default option
+        * can be selected
+        * Has English label "Voiceover English"
+        * Has German label "Voiceover Englisch"
+        * Audio content is in English language
+      * Audio element with id 101:
+        * Audio content is of ContentKind 7 (= "voiceover")
+        * can be selected
+        * Has English label "Voiceover Chinese"
+        * Has German label "Voiceover Chinesisch"
+        * Audio content is in Chinese language
+      * Audio element with id 102:
+        * Audio content is of ContentKind 7 (= "voiceover")
+        * can be selected
+        * Has English label "Voiceover Hindi"
+        * Has German label "Voiceover Hindi"
+        * Audio content is in Hindi language
+      * Audio element with id 103:
+        * Audio content is of ContentKind 7 (= "voiceover")
+        * can be selected
+        * Has English label "Voiceover Spanish"
+        * Has German label "Voiceover Spanisch"
+        * Audio content is in Spanish language
+      * Audio element with id 104:
+        * Audio content is of ContentKind 7 (= "voiceover")
+        * can be selected
+        * Has English label "Voiceover Portuguese"
+        * Has German label "Voiceover Portugiesisch"
+        * Audio content is in Portuguese language
+      * Audio element with id 105:
+        * Audio content is of ContentKind 7 (= "voiceover")
+        * can be selected
+        * Has English label "Voiceover German"
+        * Has German label "Voiceover Deutsch"
+        * Audio content is in German language
+      * Audio element with id 106:
+        * Audio content is of ContentKind 7 (= "voiceover")
+        * can be selected
+        * Has English label "Voiceover Arabic"
+        * Has German label "Voiceover Arabisch"
+        * Audio content is in Arabic language
+    
+</details>
 
-MPEG-H UI renderer example:
+MPEG-H Browser UI basic theme example:
 
 <img src="img_ui_xml_ui_example2.png" width="50%">
 
 ## Example 3
 
-AudioSceneConfig XML:
+<details>
+<summary>Example 3 AudioSceneConfig XML</summary>
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <AudioSceneConfig uuid="00500000-0000-0000-0000-000000000000" version="9.0" configChanged="false">
   <DRCInfo>
-    <drcSetEffectAvailable index="0"/>
-    <drcSetEffectAvailable index="1"/>
-    <drcSetEffectAvailable index="2"/>
-    <drcSetEffectAvailable index="5"/>
-    <drcSetEffectAvailable index="6"/>
+    <drcSetEffectAvailable index="0" />
+    <drcSetEffectAvailable index="1" />
+    <drcSetEffectAvailable index="2" />
+    <drcSetEffectAvailable index="3" />
+    <drcSetEffectAvailable index="4" />
+    <drcSetEffectAvailable index="5" />
+    <drcSetEffectAvailable index="6" />
   </DRCInfo>
   <presets>
-    <preset id="28" isActive="false" isDefault="false" isAvailable="true">
+    <preset id="28" isActive="true" isDefault="true" isAvailable="true">
       <customKind>
         <description langCode="eng">Default</description>
       </customKind>
     </preset>
     <preset id="29" isActive="false" isDefault="false" isAvailable="true">
+      <kind table="PresetTable" code="5" />
       <customKind>
-        <description langCode="eng">English</description>
+        <description langCode="eng">Dialog Boost</description>
       </customKind>
     </preset>
     <preset id="30" isActive="false" isDefault="false" isAvailable="true">
       <customKind>
-        <description langCode="eng">Mixed</description>
+        <description langCode="eng">Stadium</description>
       </customKind>
     </preset>
   </presets>
   <audioElement id="0" isAvailable="true">
     <customKind langCode="eng">
-      <description langCode="eng">Ambience</description>
+      <description langCode="eng">Stadium Background Mix</description>
     </customKind>
   </audioElement>
-  <audioElement id="101" isAvailable="true">
-    <prominenceLevelProp min="-40.0" max="30.0" def="0.0" val="0.0" isActionAllowed="true"/>
-    <mutingProp def="true" val="true" isActionAllowed="true"/>
-    <customKind langCode="spa">
-      <description langCode="eng">Spanish</description>
-    </customKind>
-  </audioElement>
-  <audioElementSwitch id="0" isAvailable="true" isActionAllowed="true">
-    <prominenceLevelProp min="-20.0" max="12.0" def="0.0" val="0.0" isActionAllowed="true"/>
-    <mutingProp def="false" val="false" isActionAllowed="true"/>
+  <audioElementSwitch id="10" isAvailable="true" isActionAllowed="true">
+    <prominenceLevelProp min="-20.0" max="12.0" def="0.0" val="0.0" isActionAllowed="true" />
     <audioElements>
-      <audioElement id="100" isActive="true" isDefault="true" isAvailable="true" isSelectable="true">
+      <audioElement id="100" isActive="true" isDefault="true" isAvailable="true"
+        isSelectable="true">
+        <kind table="ContentKindTable" code="10" />
         <customKind langCode="eng">
-          <description langCode="eng">ENG</description>
+          <description langCode="eng">Neutral Commentator</description>
         </customKind>
       </audioElement>
-      <audioElement id="102" isActive="false" isDefault="false" isAvailable="true" isSelectable="true">
-        <customKind langCode="chi">
-          <description langCode="eng">CHI</description>
+      <audioElement id="101" isActive="false" isDefault="false" isAvailable="true"
+        isSelectable="true">
+        <kind table="ContentKindTable" code="10" />
+        <customKind langCode="eng">
+          <description langCode="eng">Home Commentator</description>
+        </customKind>
+      </audioElement>
+      <audioElement id="102" isActive="false" isDefault="false" isAvailable="true"
+        isSelectable="true">
+        <kind table="ContentKindTable" code="10" />
+        <customKind langCode="eng">
+          <description langCode="eng">Away Commentator</description>
         </customKind>
       </audioElement>
     </audioElements>
     <customKind>
-      <description langCode="eng">Language</description>
+      <description langCode="eng">Commentator</description>
+      <description langCode="ger">Kommentator</description>
     </customKind>
   </audioElementSwitch>
 </AudioSceneConfig>
 ```
+</details>
 
-Example description:
+<details>
+<summary>Example 3 description</summary>
 
 * All DRC effects are available
-* Available presets:
-  * 1st preset with id="28"
+* Three available presets:
+  * Preset with id 28:
+    * Has no associated PresetKind
     * Has English label "Default"
-    * Is current active preset
+    * Is currently active preset
     * Is defined as default preset
-  * 2nd preset with id="29"
-    * Has English label "English"
-  * 3rd preset with id="30"
-    * Has English label "Mixed"
-* Audio element with id="0"
-  * Has English label "Ambience"
-  * Muting is not allowed
-  * Prominence level change is not allowed
-  * Positioning is not allowed
-  * Audio content is in English language
-* Audio element with id="101":
-  * Has English label "Spanish"
-  * Allowed prominence level change in range from -40.0 dB to 30.0 dB
-  * Current prominence level value is set to 0.0 dB
-  * Muting is allowed
-  * Muted
-  * Positioning is not allowed
-  * Audio content is in Spanish language
-* Audio element switch group with id="0"
-  * Group label in English is "Language"
-  * Available options:
-    * Audio element item with id="100"
-      * is current active option
-      * can be selected
-      * is defined as default
-      * Has English label "ENG"
-      * Audio content is in English language
-    * Audio element item with id="102"
-      * can be selected
-      * Has English label "CHI"
-      * Audio content is in Chinese language
-  * Allowed prominence level change in range from -20.0 dB to 12.0 dB
-  * Current prominence level value is set to 0.0 dB
-  * Muting is allowed
-  * Unmuted
+  * Preset with id 29:
+    * Is of PresetKind 5 (= "hearing impaired (light)")
+    * Has English label "Dialog Boost"
+  * Preset with id 30:
+    * Has no associated PresetKind
+    * Has English label "Stadium"
+* The currently active preset (28) consists of:
+  * Audio element with id 0:
+    * Has no associated ContentKind
+    * Has English label "Stadium Background Mix"
+    * Audio content is in English language
+    * No user interactivity is allowed
+  * Audio element switch group with id 10:
+    * Group label in English is "Commentator"
+    * Group label in German is "Kommentator"
+    * Allowed prominence level in range from -20.0 dB to 12.0 dB, default: 0.0 dB
+    * Current prominence level value is set to 0.0 dB
+    * Muting is not allowed
+    * Positioning is not allowed
+    * Available options:
+      * Audio element with id 100:
+        * Audio content is of ContentKind 10 (= "commentary")
+        * is currently active option
+        * is default option
+        * can be selected
+        * Has English label "Neutral Commentator"
+        * Audio content is in English language
+      * Audio element with id 101:
+        * Audio content is of ContentKind 10 (= "commentary")
+        * can be selected
+        * Has English label "Home Commentator"
+        * Audio content is in English language
+      * Audio element with id 102:
+        * Audio content is of ContentKind 10 (= "commentary")
+        * can be selected
+        * Has English label "Away Commentator"
+        * Audio content is in English language
+</details>
 
-MPEG-H UI renderer example:
+MPEG-H Browser UI basic theme example:
 
 <img src="img_ui_xml_ui_example3.png" width="50%">
+
+## Example 4
+
+<details>
+<summary>Example 4 AudioSceneConfig XML</summary>
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<AudioSceneConfig uuid="00600000-0000-0000-0000-000000000000" version="9.0" configChanged="false">
+  <DRCInfo>
+    <drcSetEffectAvailable index="0" />
+    <drcSetEffectAvailable index="1" />
+    <drcSetEffectAvailable index="2" />
+    <drcSetEffectAvailable index="3" />
+    <drcSetEffectAvailable index="4" />
+    <drcSetEffectAvailable index="5" />
+    <drcSetEffectAvailable index="6" />
+  </DRCInfo>
+  <presets>
+    <preset id="50" isActive="true" isDefault="true" isAvailable="true">
+      <customKind>
+        <description langCode="eng">Default</description>
+      </customKind>
+    </preset>
+    <preset id="51" isActive="false" isDefault="false" isAvailable="true">
+      <customKind>
+        <description langCode="eng">Karaoke</description>
+      </customKind>
+    </preset>
+    <preset id="52" isActive="false" isDefault="false" isAvailable="true">
+      <customKind>
+        <description langCode="eng">Custom Mix</description>
+      </customKind>
+    </preset>
+  </presets>
+  <audioElement id="20" isAvailable="true">
+    <prominenceLevelProp min="-12.0" max="12.0" def="0.0" val="0.0" isActionAllowed="false" />
+    <azimuthProp min="-90.0" max="90.0" def="0.0" val="0.0" isActionAllowed="false" />
+    <elevationProp min="0.0" max="90.0" def="0.0" val="0.0" isActionAllowed="false" />
+    <kind table="ContentKindTable" code="3" />
+    <customKind>
+      <description langCode="eng">Lead Vocals</description>
+    </customKind>
+  </audioElement>
+  <audioElement id="21" isAvailable="true">
+    <prominenceLevelProp min="-12.0" max="12.0" def="0.0" val="0.0" isActionAllowed="false" />
+    <azimuthProp min="-90.0" max="90.0" def="0.0" val="0.0" isActionAllowed="false" />
+    <kind table="ContentKindTable" code="3" />
+    <customKind>
+      <description langCode="eng">Guitar</description>
+    </customKind>
+  </audioElement>
+  <audioElement id="22" isAvailable="true">
+    <prominenceLevelProp min="-12.0" max="12.0" def="0.0" val="0.0" isActionAllowed="false" />
+    <azimuthProp min="-90.0" max="90.0" def="0.0" val="0.0" isActionAllowed="false" />
+    <kind table="ContentKindTable" code="3" />
+    <customKind>
+      <description langCode="eng">Piano</description>
+    </customKind>
+  </audioElement>
+  <audioElement id="23" isAvailable="true">
+    <prominenceLevelProp min="-12.0" max="12.0" def="0.0" val="0.0" isActionAllowed="false" />
+    <azimuthProp min="-90.0" max="90.0" def="0.0" val="0.0" isActionAllowed="false" />
+    <kind table="ContentKindTable" code="3" />
+    <customKind>
+      <description langCode="eng">Drums</description>
+    </customKind>
+  </audioElement>
+  <audioElement id="0" isAvailable="true">
+    <customKind>
+      <description langCode="eng">Background</description>
+    </customKind>
+  </audioElement>
+</AudioSceneConfig>
+```
+</details>
+<details>
+<summary>Example 4 description</summary>
+
+* All DRC effects are available
+* Three available presets:
+  * Preset with id 50:
+    * Has no associated PresetKind
+    * Is currently active preset
+    * Is defined as default preset
+    * Has English label "Default"
+  * Preset with id 51:
+    * Has no associated PresetKind
+    * Has English label "Karaoke"
+  * Preset with id 52:
+    * Has no associated PresetKind
+    * Has English label "Custom Mix"
+* The currently active preset (50) consists of:
+  * Audio element with id 20:
+    * Audio content is of ContentKind 3 (= "music")
+    * Has English label "Lead Vocals"
+    * Disabled prominence interactivity
+    * Muting is not allowed
+    * Disabled azimuth offset interactivity
+    * Disabled elevation offset interactivity
+  * Audio element with id 21:
+    * Audio content is of ContentKind 3 (= "music")
+    * Has English label "Guitar"
+    * Disabled prominence interactivity
+    * Muting is not allowed
+    * Disabled azimuth offset interactivity
+  * Audio element with id 22:
+    * Audio content is of ContentKind 3 (= "music")
+    * Has English label "Piano"
+    * Disabled prominence interactivity
+    * Muting is not allowed
+    * Disabled azimuth offset interactivity
+  * Audio element with id 23:
+    * Audio content is of ContentKind 3 (= "music")
+    * Has English label "Drums"
+    * Disabled prominence interactivity
+    * Muting is not allowed
+    * Disabled azimuth offset interactivity
+  * Audio element with id 0:
+    * Has no associated ContentKind
+    * Has English label "Background"
+    * No user interactivity is allowed
+
+</details>
+
+MPEG-H Browser UI basic theme example:
+
+<img src="img_ui_xml_ui_example4.png" width="50%">
 
 # Full UI manager XML schema
 
@@ -3295,7 +3522,7 @@ MPEG-H UI renderer example:
   </xs:complexType>
   <xs:simpleType name="ISO639-2_3-letter-code">
     <xs:restriction base="xs:string">
-      <xs:pattern value="\[a-z\]\[a-z\]\[a-z\]"/>
+      <xs:pattern value="[a-z]{3}"/>
     </xs:restriction>
   </xs:simpleType>
   <xs:complexType name="LocalizedString">
@@ -3391,7 +3618,7 @@ MPEG-H UI renderer example:
   </xs:element>
   <xs:simpleType name="guid">
     <xs:restriction base="xs:string">
-      <xs:pattern value="(\[0-9a-fA-F\])\{8\}-(\[0-9a-fA-F\])\{4\}-(\[0-9a-fA-F\])\{4\}-(\[0-9a-fA-F\])\{4\}-(\[0-9a-fA-F\])\{12\}"/>
+      <xs:pattern value="([0-9a-fA-F]){8}-([0-9a-fA-F]){4}-([0-9a-fA-F]){4}-([0-9a-fA-F]){4}-([0-9a-fA-F]){12}"/>
     </xs:restriction>
   </xs:simpleType>
 </xs:schema>
