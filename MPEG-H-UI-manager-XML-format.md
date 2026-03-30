@@ -1282,6 +1282,10 @@ or
 </table>
 </div>
 
+> IMPORTANT: **Constraint for prominence level step size.**
+> * While this attribute is defined as a `paramFloat`, the value **shall be an integer number**.
+> * The MPEG-H standard defines the minimal step size for prominence as 1 dB. Fractional values (e.g., 3.5) are not supported by the standard's bitstream specification. To ensure consistent behavior, do not include a fraction part; always provide a whole number.
+
 ActionEvent example to set the prominence level for the audio element with id 1 to -6.0 dB:
 
 ```xml
@@ -1570,6 +1574,11 @@ or
 </table>
 </div>
 
+> IMPORTANT: **Constraint for azimuth step size (1.5°)**
+> * While this attribute is defined as `paramFloat`, values **shall follow a 1.5° step size** as defined by the MPEG-H standard.
+> * **Valid values**: Multiples of 1.5 (e.g., `0`, `1.5`, `3.0`, `4.5`, `-1.5`, etc.).
+> * **Note:** Avoid using arbitrary fractions (like `1.2` or `1.75`). Always provide values that are divisible by 1.5. Using values that are not multiples of 1.5 (e.g., `1.2` or `1.75`) may result in the decoder rounding to the nearest valid step.
+
 ActionEvent example to set the azimuth position of the audio element with id 1 to 160° degree:
 
 ```xml
@@ -1717,6 +1726,11 @@ or
 
 </table>
 </div>
+
+> IMPORTANT: **Constraint for elevation step size (3°)**
+> * While this attribute is defined as `paramFloat`, values **shall follow a 3° step size** as defined by the MPEG-H standard.
+> * **Valid values:** Multiples of 3 (e.g., `-30`, `0`, `3`, `15`, `90`, etc.).
+> * **Note:** Using values that are not multiples of 3 (e.g., `2.5` or `4.0`) may result in the decoder rounding to the nearest valid step.
 
 ActionEvent example to set the elevation position of the audio element with id 1 to 45° degree:
 
