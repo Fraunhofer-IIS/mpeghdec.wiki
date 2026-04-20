@@ -2241,7 +2241,7 @@ ActionEvent example selection of Spanish language in the above configuration exa
 <ActionEvent uuid="12345678-1234-1234-1234-123456789012" version="11.0" actionType="60" paramInt="123" paramFloat="21" />
 ```
 
-# AudioSceneConfig::nonInteractiveAudioElementSwitch and AudioSceneConfig::nonInteractiveAudioElementSwitch
+# AudioSceneConfig::nonInteractiveAudioElement and AudioSceneConfig::nonInteractiveAudioElementSwitch
 
 ## Definition
 
