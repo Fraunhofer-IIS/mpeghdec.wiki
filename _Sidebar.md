@@ -15,6 +15,7 @@
 - [MPEG-H UI manager][MPEG-H UI manager]
 - [MPEG-H UI manager XML format][]
 - [MPEG-H UI manager XML format (deprecated V9.0)][]
+- [MPEG-H UI manager persistency handling][]
 - [MPEG-2 TS Encapsulation][MPEG-2 TS]
 
 [Home]: Home
@@ -34,4 +35,5 @@
 [MPEG-H UI manager]: MPEG-H-UI-manager
 [MPEG-H UI manager XML format]: MPEG-H-UI-manager-XML-format
 [MPEG-H UI manager XML format (deprecated V9.0)]: MPEG-H-UI-manager-XML-format-(deprecated-V9.0)
+[MPEG-H UI manager persistency handling]: MPEG-H-UI-manager-persistency-handling
 [MPEG-2 TS]: MPEG-2-TS-Encapsulation
