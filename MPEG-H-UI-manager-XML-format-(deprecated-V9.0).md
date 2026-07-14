@@ -1130,7 +1130,7 @@ The prominence level property describes all parameters related to the gain contr
 
 The maximal allowed range prominence level is between -63 dB and 31 dB. A broadcaster can limit the allowed range by definition of min/max values for each audio element or audio element switch group.
 
-NOTE: The prominence level of -63 dB for an audio element or audio element switch group will be mapped to -infinity dB in the MPEG-H decoder as defined in [ISO/IEC 23008-3:2022][isoiec23008-3]
+NOTE: The prominence level of -63 dB for an audio element or audio element switch group will be mapped to -infinity dB in the MPEG-H decoder as defined in [ISO/IEC 23008-3:2026][isoiec23008-3]
 
 Prominence level property definition:
 
@@ -1420,7 +1420,7 @@ ActionEvent example to mute the audio element with id 1:
 
 ![ui_xml_azimuth.png](img_ui_xml_azimuth.png)
 
-The AzimuthProperty allows the azimuth positioning of an audio element or an audio element switch group within the maximal allowed azimuth range between -180° and 180° as defined in [ISO/IEC 23008-3:2022][isoiec23008-3]. A broadcaster can limit the allowed azimuth range by definition of min/max values for each audio element or audio element switch group.
+The AzimuthProperty allows the azimuth positioning of an audio element or an audio element switch group within the maximal allowed azimuth range between -180° and 180° as defined in [ISO/IEC 23008-3:2026][isoiec23008-3]. A broadcaster can limit the allowed azimuth range by definition of min/max values for each audio element or audio element switch group.
 
 Azimuth property definition:
 
@@ -1567,7 +1567,7 @@ ActionEvent example to set the azimuth position of the audio element with id 1 t
 
 ![ui_xml_elevation.png](img_ui_xml_elevation.png)
 
-The ElevationProperty allows the elevation positioning of an audio element or an audio element switch group within the maximal allowed elevation range between -90° and 90° as defined in [ISO/IEC 23008-3:2022][isoiec23008-3]. A broadcaster can limit the allowed elevation range by definition of min/max values for each audio element or audio element switch group.
+The ElevationProperty allows the elevation positioning of an audio element or an audio element switch group within the maximal allowed elevation range between -90° and 90° as defined in [ISO/IEC 23008-3:2026][isoiec23008-3]. A broadcaster can limit the allowed elevation range by definition of min/max values for each audio element or audio element switch group.
 
 Elevation property definition:
 
@@ -3626,10 +3626,10 @@ MPEG-H Browser UI basic theme example:
 
 # References
 
-<b id="f1">1</b>: [ISO/IEC 23008-3:2022][isoiec23008-3][↩](#a1)
+<b id="f1">1</b>: [ISO/IEC 23008-3:2026][isoiec23008-3][↩](#a1)
 
 
 [GUID]: https://en.wikipedia.org/wiki/Globally_unique_identifier
 [iso639-2]: https://www.loc.gov/standards/iso639-2/php/code_list.php
-[isoiec23008-3]: https://www.iso.org/standard/83525.html
+[isoiec23008-3]: https://www.iso.org/standard/90199.html
 [MPEG-H UI manager]: MPEG-H-UI-manager

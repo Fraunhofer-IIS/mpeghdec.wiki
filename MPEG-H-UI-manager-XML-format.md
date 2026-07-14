@@ -99,6 +99,34 @@ The UI manager provides a simple two-way XML https://www.w3.org/XML/ interface:
 
 > NOTE: XML input message to MPEG-H UI manager called "ActionEvent"
 
+## XML interface versions
+
+Both, the AudioSceneConfig as well as the ActionEvent XML have a mandatory @version attribute. This page specifies the XML interface version "11.0" and "11.1".
+
+Version "11.1" is fully backwards compatible with "11.0". Unless stated differently all information on this page is valid for both versions. Version "11.1" introduces one additional action event type (see below). This can be used if the AudioSceneConfig received from the UI manager has the attribute `version="11.1"`.
+
+An UI manager signaling version "11.1" can receive ActionEvents with either version. An UI manager signaling version "11.0" must only receive ActionEvents with `version="11.0"`.
+
+## Change of behavior in v11.1
+
+Starting with version 11.1, the MPEG-H UI manager no longer signals a config change with an empty AudioSceneConfig XML message. Instead, the config-change notification always contains a full valid AudioSceneConfig, with configChanged="true" still set to indicate that the message was triggered by a bitstream configuration change.
+
+XML example (v11.1):
+```xml
+<AudioSceneConfig uuid="12345678-1234-1234-1234-123456789012" version="11.1" configChanged="true">
+  <DRCInfo>
+    ...
+  </DRCInfo>
+  <presets>
+    <preset id="0" isActive="true" isDefault="true" isAvailable="true">
+      ...
+    </preset>
+  </presets>
+</AudioSceneConfig>
+```
+
+> NOTE: As of v11.1, an AudioSceneConfig XML message containing configChanged="true" does contain a valid, complete configuration and can be consumed directly by the MPEG-H UI renderer.
+
 # UUID (Content ID)
 
 Both, AudioSceneConfig XML and ActionEvent XML messages, contain a mandatory @uuid attribute, describing the relation of the XML messages to an associated bitstream content (content ID).
@@ -143,7 +171,7 @@ The ActionEvent XML message has a simple structure:
 <xs:element name="ActionEvent">
   <xs:complexType>
     <xs:attribute name="uuid" type="xs:ID" use="required"/>
-    <xs:attribute name="version" use="required" fixed="11.0"/>
+    <xs:attribute name="version" use="required" fixed="11.1"/>
     <xs:attribute name="actionType" type="xs:int" use="required"/>
     <xs:attribute name="paramInt" type="xs:int"/>
     <xs:attribute name="paramFloat" type="xs:decimal"/>
@@ -417,6 +445,15 @@ Selection of accessibility mode (see ["Selection of accessibility mode"](#select
 <td>not required</td>
 <td>Set unique identifier of the current content</td>
 </tr>
+
+<tr>
+<td>100</td>
+<td>IIS_UIM_CMD_FORCE_SCENESTATE_UPDATE</td>
+<td></td>
+<td>not required</td>
+<td>Force Audio Scene Info XML output (requires XML version 11.1)</td>
+</tr>
+
 </table>
 </div>
 
@@ -440,6 +477,7 @@ The MPEG-H UI manager will provide an AudioSceneConfig XML message if:
 * preferred audio language was changed using the IIS_UIM_CMD_AUDIO_LANGUAGE_SELECTED action event
 * preferred label language was changed using the IIS_UIM_CMD_INTERFACE_LANGUAGE_SELECTED action event.
   * NOTE: The new AudioSceneConfig XML message is not immediately available if the MPEG-H UI manager doesn't cache labels for all languages. In this case the new AudioSceneConfig XML message will be available as soon as the next ASI metadata (MHAS ASI packet) will be repeated in the bitstream.
+* IIS_UIM_CMD_FORCE_SCENESTATE_UPDATE action event was triggered. This is only available since XML API version 11.1.
 
 ## AudioSceneConfig root element
 
@@ -469,7 +507,7 @@ The AudioSceneConfig XML message structure of the first layer is defined as foll
       </xs:element>
     </xs:sequence>
     <xs:attribute name="uuid" type="guid" use="required"/>
-    <xs:attribute name="version" use="required" fixed="11.0"/>
+    <xs:attribute name="version" use="required" fixed="11.1"/>
     <xs:attribute name="configChanged" type="xs:boolean" use="required" />
   </xs:complexType>
 </xs:element>
@@ -531,6 +569,8 @@ List of presets (see ["AudioSceneConfig::Preset"](#audiosceneconfigpreset))
 
 ## Config change
 
+### XML API version 11.0
+
 If the MPEG-H UI manager recognizes a configuration change in the MPEG-H Audio bitstream, the MPEG-H UI manager generates an AudioSceneConfig XML message, containing _configChanged="true"_ parameter to indicate a new configuration. This can be used by the system to perform some customer-specific system setting logic.
 
 XML example:
@@ -540,6 +580,24 @@ XML example:
 ```
 
 > NOTE: An AudioSceneConfig XML message, containing _configChanged="true"_ parameter, does not contain a valid configuration. Only the _uuid_ attribute value shall be used if required.
+
+### XML API version 11.1
+
+The behavior described for version 11.0 does not apply. The _configChanged="true"_ parameter is set in the regular (full) AudioSceneConfig XML message but no additional message without a valid configuration is created.
+
+## No valid AudioSceneConfig available
+Under certain conditions, the MPEG-H UI manager provides a dummy AudioSceneConfig message to signal that no valid MPEG-H audio scene configuration is currently available:
+
+```xml
+<AudioSceneConfig uuid="00000000-0000-0000-0000-000000000000" version="11.0" configChanged="false" />
+```
+
+>NOTE: In this case the `configChanged` attribute is set to "false"
+
+Common trigger cases:
+- An upstream MEPG-H UI manager is already running and takes precedence over this instance.
+- Playback started at a non-RAP (Random Access Point) position. The regular AudioSceneConfig is emitted once a full configuration has been processed.
+- The current frame data is corrupted or incomplete.
 
 ## Label description
 
@@ -1143,7 +1201,7 @@ The maximal allowed range prominence level is between -63 dB and 31 dB. A broadc
 
 The current prominence level is a gain that is applied to an an audio element or an audio element switch group. 
 
-NOTE: The prominence level of -63 dB for an audio element or audio element switch group will be mapped to -infinity dB in the MPEG-H decoder as defined in [ISO/IEC 23008-3:2022][isoiec23008-3]
+NOTE: The prominence level of -63 dB for an audio element or audio element switch group will be mapped to -infinity dB in the MPEG-H decoder as defined in [ISO/IEC 23008-3:2026][isoiec23008-3]
 
 Prominence level property definition:
 
@@ -1437,7 +1495,7 @@ ActionEvent example to mute the audio element with id 1:
 
 ![ui_xml_azimuth.png](img_ui_xml_azimuth.png)
 
-The AzimuthProperty allows the azimuth positioning of an audio element or an audio element switch group within the maximal allowed azimuth range between -180° and 180° as defined in [ISO/IEC 23008-3:2022][isoiec23008-3]. A broadcaster can limit the allowed azimuth range by definition of min/max values for each audio element or audio element switch group. 
+The AzimuthProperty allows the azimuth positioning of an audio element or an audio element switch group within the maximal allowed azimuth range between -180° and 180° as defined in [ISO/IEC 23008-3:2026][isoiec23008-3]. A broadcaster can limit the allowed azimuth range by definition of min/max values for each audio element or audio element switch group. 
 
 The AzimuthProperty does not define the absolute azimuth value of an audio element or an audio element switch group, but is an azimuth offset relative to the position encoded in the bitstream.
 
@@ -1591,7 +1649,7 @@ ActionEvent example to set the azimuth position of the audio element with id 1 t
 
 ![ui_xml_elevation.png](img_ui_xml_elevation.png)
 
-The ElevationProperty allows the elevation positioning of an audio element or an audio element switch group within the maximal allowed elevation range between -90° and 90° as defined in [ISO/IEC 23008-3:2022][isoiec23008-3]. A broadcaster can limit the allowed elevation range by definition of min/max values for each audio element or audio element switch group. 
+The ElevationProperty allows the elevation positioning of an audio element or an audio element switch group within the maximal allowed elevation range between -90° and 90° as defined in [ISO/IEC 23008-3:2026][isoiec23008-3]. A broadcaster can limit the allowed elevation range by definition of min/max values for each audio element or audio element switch group. 
 
 The ElevationProperty does not define the absolute elevation value of an audio element or an audio element switch group, but is an elevation offset relative to the position encoded in the bitstream.
 
@@ -3907,11 +3965,13 @@ MPEG-H Browser UI basic theme example:
 
 <details>
 
-<summary>IIS MPEG-UI manager XML interface V11.0</summary>
+> NOTE: XML interface v11.0 has the same definition except for the version string v11.1 -> v11.0.
+
+<summary>IIS MPEG-UI manager XML interface V11.1</summary>
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- IIS MPEG-UI manager XML interface V11.0 -->
+<!-- IIS MPEG-UI manager XML interface V11.1 -->
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="unqualified">
   <xs:element name="AudioSceneConfig">
     <xs:annotation>
@@ -3929,7 +3989,7 @@ MPEG-H Browser UI basic theme example:
         </xs:element>
       </xs:sequence>
       <xs:attribute name="uuid" type="guid" use="required"/>
-      <xs:attribute name="version" use="required" fixed="11.0"/>
+      <xs:attribute name="version" use="required" fixed="11.1"/>
       <xs:attribute name="configChanged" type="xs:boolean" use="required"/>
     </xs:complexType>
   </xs:element>
@@ -4147,9 +4207,9 @@ MPEG-H Browser UI basic theme example:
 
 # References
 
-<b id="f1">1</b>: [ISO/IEC 23008-3:2022][isoiec23008-3]
+<b id="f1">1</b>: [ISO/IEC 23008-3:2026][isoiec23008-3]
 
 [GUID]: https://en.wikipedia.org/wiki/Globally_unique_identifier
 [iso639-2]: https://www.loc.gov/standards/iso639-2/php/code_list.php
-[isoiec23008-3]: https://www.iso.org/standard/83525.html
+[isoiec23008-3]: https://www.iso.org/standard/90199.html
 [MPEG-H UI manager]: MPEG-H-UI-manager

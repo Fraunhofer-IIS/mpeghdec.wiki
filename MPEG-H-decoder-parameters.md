@@ -3,7 +3,7 @@ The MPEG-H decoder parameters can be set with the function <span dir="">`mpeghde
 # MPEG-D DRC
 
 In MPEG-H Audio, the MPEG-D Dynamic Range Control (DRC) standard provides tools for loudness and dynamic range control.\
-MPEG-D DRC is defined in [ISO/IEC 23003-4:2020][isoiec23003-4]. Its integration into MPEG-H 3D Audio is defined in Section 6 of [ISO/IEC 23008-3:2022][isoiec23008-3].\
+MPEG-D DRC is defined in [ISO/IEC 23003-4:2025][isoiec23003-4]. Its integration into MPEG-H 3D Audio is defined in Section 6 of [ISO/IEC 23008-3:2026][isoiec23008-3].\
 For more information on MPEG-D DRC and MPEG-H Audio, please refer to the [MPEG-D DRC White Paper][mpegd-drc] and to section VI. of the [MPEG-H Audio IEEE Paper][mpegh-atsc].
 
 ## Loudness control
@@ -145,9 +145,9 @@ All MPEG-H decoder parameters related to Loudness and Dynamic Range Control can 
 <b id="f2">2</b>: DRC sets either for ducking or for fading will be simultaneously applied to DRC sets for DRC. If both a DRC set for ducking and a DRC set for fading is selected, the DRC set for fading will be ignored.[↩](#a2)
 
 
-[isoiec23003-4]: https://www.iso.org/standard/75930.html
-[isoiec23008-3]: https://www.iso.org/standard/83525.html
-[mpegd-drc]: https://mpeg.chiariglione.org/standards/mpeg-d/dynamic-range-control
+[isoiec23003-4]: https://www.iso.org/standard/89036.html
+[isoiec23008-3]: https://www.iso.org/standard/90199.html
+[mpegd-drc]: https://www.mpeg.org/standards/MPEG-D/4/
 [mpegh-atsc]: https://www.iis.fraunhofer.de/content/dam/iis/en/doc/ame/Conference-Paper/BleidtR-IEEE-2017-Development-of-MPEG-H-TV-Audio-System-for-ATSC-3-0.pdf
 [ansicta-2075]: https://shop.cta.tech/products/loudness-standard-for-over-the-top-television-and-online-video-distribution-for-mobile-and-fixed-devices-ansi-cta-2075
 [itu-r-bs-1770]: https://www.itu.int/rec/R-REC-BS.1770
