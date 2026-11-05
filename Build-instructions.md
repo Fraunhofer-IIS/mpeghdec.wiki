@@ -5,6 +5,7 @@ The build generally requires [CMake][] (at least version 3.16) and a suitable to
 Independent of the build target, you can configure the build with the following CMake variables:
 - `mpeghdec_BUILD_BINARIES`: a Boolean variable that controls if the executables in the _demo_ folder are built. The default value is `OFF`.
 - `mpeghdec_BUILD_DOC`: a Boolean variable that controls if the Doxygen documentation in the _doc_ folder is built. The documentation is generated from the comments in the source files and requires [Doxygen][] to be installed. The default value is `OFF`.
+- `mpeghdec_SYMBOL_PREFIX`: controls whether internal symbols are prefixed to avoid name collisions when statically linking alongside libfdk-aac. Default: `ON`. Set to `OFF` only if libfdk-aac is not in the same binary. Added in r4.0.1.
 - `CMAKE_BUILD_TYPE`: a [standard CMake variable][CMAKE_BUILD_TYPE] controlling optimization level and debug symbols. It is recommended to always set this to `Release`, unless you are doing development on the software.
 
 ## Native build

@@ -1,6 +1,8 @@
 # Introduction
 The Fraunhofer MPEG-H decoder (**mpeghdec**) is a C/C++ implementation of the MPEG-H Audio standard as defined in [ISO/IEC 23008-3:2026][isoiec23008-3]. MPEG-H Audio is the Next Generation Audio (NGA) codec for personalized and immersive sound. Please visit [www.mpegh.com][mpegh] to learn more about MPEG-H Audio.
 
+For an overview of the complete MPEG-H Audio receiver ecosystem, see the [MPEG-H Audio Wiki](https://github.com/Fraunhofer-IIS/mpeg-h-audio/wiki).
+
 The **mpeghdec** software implementation provides 2 modules for the integration of MPEG-H Audio in consumer devices / consumer software:
 - MPEG-H decoder
 - MPEG-H UI manager
